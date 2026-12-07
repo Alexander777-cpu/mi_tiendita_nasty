@@ -5,26 +5,157 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mi Tiendita — Inventario & POS</title>
 <style>
-/* ===== PALETA DE COLORES ===== */
-:root {
-  --marfil: #FFF8F0;
-  --crema: #F5E6D3;
-  --chocolate: #6B3E26;
-  --chocolate-oscuro: #4A2C1A;
-  --chocolate-claro: #8B5E3C;
-  --fondo: var(--marfil);
-  --sidebar-bg: var(--chocolate-oscuro);
-  --card-bg: #ffffff;
-  --texto: #2D1B0E;
-  --texto-claro: #5A3A28;
-  --borde: #E8D5C4;
-  --sombra: 0 4px 12px rgba(74, 44, 26, 0.08);
-}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--fondo);color:var(--texto)}button,input,select{font:inherit}button{cursor:pointer;border:0}.app{display:flex;min-height:100vh}.sidebar{width:260px;background:var(--sidebar-bg);color:#d1d5db;padding:22px 15px;position:fixed;inset:0 auto 0 0;z-index:30;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:5px 10px 25px;color:#fff}.brand-icon{width:42px;height:42px;border-radius:12px;background:var(--chocolate);display:grid;place-items:center;font-size:22px}.brand b{display:block;font-size:17px}.brand small{color:#b8957a;font-size:11px}.sidebar nav{display:grid;gap:5px}.nav-btn{background:transparent;color:#aeb9c9;text-align:left;padding:12px 13px;border-radius:9px;display:flex;gap:12px;align-items:center;font-size:14px}.nav-btn:hover,.nav-btn.active{background:var(--chocolate);color:#fff}.nav-btn.active{box-shadow:inset 3px 0 #f5b895}.sidebar-bottom{margin-top:auto;padding:15px 10px;font-size:11px;color:#b8957a}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px}.main{margin-left:260px;width:calc(100% - 260px)}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--borde);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:20}.breadcrumb{font-size:13px;color:var(--texto-claro)}.top-actions{display:flex;align-items:center;gap:18px}.icon-btn{position:relative;background:var(--crema);width:38px;height:38px;border-radius:10px}.icon-btn i{position:absolute;right:-3px;top:-4px;background:#ef4444;color:#fff;border-radius:50%;font-size:9px;font-style:normal;padding:3px 5px}.user-chip{display:flex;gap:9px;align-items:center}.user-chip small,.user-chip b{display:block}.user-chip b{font-size:12px}.user-chip small{font-size:10px;color:var(--texto-claro)}.avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:var(--crema);color:var(--chocolate);font-size:11px;font-weight:700}.menu-toggle{display:none;background:none;font-size:22px}.content{padding:28px;max-width:1500px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:24px}.page-head h1{margin:0 0 5px;color:var(--chocolate);font-size:27px}.page-head p{margin:0;color:var(--texto-claro);font-size:13px}.btn{padding:10px 15px;border-radius:9px;font-weight:600;font-size:13px}.primary{background:var(--chocolate);color:#fff}.secondary{background:var(--crema);color:var(--chocolate)}.danger{background:#fee2e2;color:#b91c1c}.success{background:#dcfce7;color:#15803d}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.stat{background:var(--card-bg);border:1px solid var(--borde);border-radius:14px;padding:19px;box-shadow:var(--sombra)}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--texto-claro);font-size:12px}.stat-icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--crema);font-size:19px}.stat h2{margin:12px 0 3px;font-size:25px}.muted{font-size:11px;color:var(--texto-claro)}.positive{color:#16a34a}.negative{color:#dc2626}.grid-2{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-top:18px}.panel{background:var(--card-bg);border:1px solid var(--borde);border-radius:14px;padding:19px;box-shadow:var(--sombra)}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.panel h3{margin:0;font-size:15px;color:var(--chocolate)}.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.quick{border:1px solid var(--borde);background:var(--card-bg);border-radius:12px;padding:16px;text-align:left;transition:.15s}.quick:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(74,44,26,0.12)}.quick strong{display:block;margin-top:9px;font-size:12px}.quick span{font-size:24px}.bar-chart{height:235px;display:flex;align-items:end;gap:12px;padding:15px 5px 0}.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:end}.bar{width:65%;min-height:5px;background:var(--chocolate);border-radius:6px 6px 2px 2px}.bar-col small{font-size:10px;color:var(--texto-claro);margin-top:7px}.bar-col b{font-size:9px;color:var(--texto-claro);margin-bottom:4px}.business-row{padding:12px 0;border-bottom:1px solid var(--borde)}.business-row:last-child{border:0}.business-line{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}.progress{height:7px;background:var(--crema);border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;background:var(--chocolate)}.table-wrap{background:var(--card-bg);border:1px solid var(--borde);border-radius:14px;overflow:auto}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.input,.select{border:1px solid var(--borde);border-radius:9px;padding:10px 12px;background:#fff;outline:none;font-size:13px}.input:focus,.select:focus{border-color:var(--chocolate)}.search{min-width:260px}.table{width:100%;border-collapse:collapse;min-width:850px}.table th,.table td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--borde);font-size:12px}.table th{font-size:10px;text-transform:uppercase;color:var(--texto-claro);background:var(--crema)}.table tr:last-child td{border-bottom:0}.badge{display:inline-flex;padding:4px 8px;border-radius:99px;font-size:10px;font-weight:700}.badge-blue{background:#dbeafe;color:#1d4ed8}.badge-green{background:#dcfce7;color:#15803d}.badge-yellow{background:#fef3c7;color:#a16207}.badge-red{background:#fee2e2;color:#b91c1c}.badge-chocolate{background:var(--crema);color:var(--chocolate)}.stock-low{color:#dc2626;background:#fee2e2;border-radius:7px;padding:4px 7px;font-weight:700}.stock-ok{font-weight:700}.actions{display:flex;gap:5px}.mini{padding:6px 8px;border-radius:7px;background:var(--crema);font-size:11px;color:var(--chocolate)}.sale-layout{display:grid;grid-template-columns:1.4fr .8fr;gap:18px}.product-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.product-card{border:1px solid var(--borde);border-radius:10px;padding:12px;background:#fff;text-align:left}.product-card:hover{border-color:var(--chocolate)}.product-card b,.product-card small{display:block}.product-card small{color:var(--texto-claro);font-size:10px;margin-top:4px}.product-card .price{margin-top:9px;font-weight:800}.cart-item{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--borde);font-size:12px}.qty{display:flex;align-items:center;gap:5px}.qty button{width:23px;height:23px;border-radius:6px;background:var(--crema)}.total-box{margin-top:18px;padding-top:15px;border-top:1px solid var(--borde)}.total-row{display:flex;justify-content:space-between;margin:8px 0;font-size:13px}.total-row.total{font-size:20px;font-weight:800}.payment{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.pay{padding:10px;border:1px solid var(--borde);background:#fff;border-radius:8px;font-size:11px}.pay.active{border-color:var(--chocolate);background:var(--crema);color:var(--chocolate);font-weight:700}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-size:11px;font-weight:700;margin-bottom:6px;color:var(--chocolate)}.field.full{grid-column:1/-1}.modal-backdrop{position:fixed;inset:0;background:#0f172a80;display:none;place-items:center;padding:20px;z-index:100}.modal-backdrop.show{display:grid}.modal{background:var(--card-bg);width:min(650px,100%);max-height:90vh;overflow:auto;border-radius:15px;padding:22px;box-shadow:0 25px 60px rgba(0,0,0,0.3)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.modal-head h2{margin:0;font-size:19px;color:var(--chocolate)}.close{background:var(--crema);border-radius:8px;width:32px;height:32px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.metric-large{font-size:30px;font-weight:800;margin:10px 0}.legend{display:flex;gap:15px;font-size:10px;color:var(--texto-claro)}.legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--chocolate);margin-right:4px}.ticket{max-width:390px;margin:auto;border:1px dashed var(--borde);padding:20px;font-family:monospace;background:var(--marfil)}.ticket h2{text-align:center;margin:0;color:var(--chocolate)}.ticket hr{border:0;border-top:1px dashed var(--borde)}.ticket-line{display:flex;justify-content:space-between;font-size:12px;margin:8px 0}.toast-container{position:fixed;right:20px;bottom:20px;z-index:200;display:grid;gap:8px}.toast{background:var(--chocolate-oscuro);color:#fff;padding:12px 16px;border-radius:9px;font-size:12px;box-shadow:0 10px 30px rgba(0,0,0,0.3);animation:in .2s}.empty{text-align:center;padding:40px;color:var(--texto-claro);font-size:13px}.login-overlay{position:fixed;inset:0;background:rgba(74,44,26,0.92);display:grid;place-items:center;z-index:999}.login-box{background:var(--card-bg);padding:40px;border-radius:20px;width:380px;box-shadow:0 20px 60px rgba(0,0,0,0.5);text-align:center}.login-box .logo{font-size:80px;display:block;margin-bottom:10px;animation:flotar 3s ease-in-out infinite}.login-box h2{color:var(--chocolate);margin:10px 0 5px}.login-box .sub{color:var(--texto-claro);font-size:14px;margin-bottom:25px}.login-box .input{width:100%;margin-bottom:15px}.login-box .btn{width:100%}.login-box .demo-cred{font-size:11px;color:var(--texto-claro);margin-top:12px}.bienvenida{text-align:center;padding:60px 20px}.bienvenida .logo{font-size:140px;opacity:0.75;animation:flotar 3s ease-in-out infinite;display:inline-block}.bienvenida h1{color:var(--chocolate);margin:20px 0 10px}.bienvenida p{color:var(--texto-claro);font-size:18px}@keyframes flotar{0%{transform:translateY(0)}50%{transform:translateY(-15px)}100%{transform:translateY(0)}}.suelto-panel{background:var(--crema);padding:15px;border-radius:10px;margin-bottom:15px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;align-items:end}.suelto-panel .field{margin:0}.suelto-panel .field label{font-size:10px}.suelto-panel .btn{height:38px;align-self:end}.fiado-modal .field{margin-bottom:12px}@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:repeat(2,1fr)}.sale-layout,.grid-2{grid-template-columns:1fr}.report-grid{grid-template-columns:1fr}}@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:none}.main{margin-left:0;width:100%}.menu-toggle{display:block}.topbar{padding:0 15px}.user-chip div:last-child{display:none}.content{padding:18px}.cards{grid-template-columns:1fr 1fr}.page-head{flex-direction:column}.product-picker{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.suelto-panel{grid-template-columns:1fr 1fr}}@media(max-width:480px){.cards,.quick-grid,.product-picker{grid-template-columns:1fr}.top-actions{gap:8px}.content{padding:14px}.stat h2{font-size:21px}.login-box{width:90%}}
+:root{--marfil:#FFF8F0;--crema:#F5E6D3;--chocolate:#6B3E26;--chocolate-oscuro:#4A2C1A;--chocolate-claro:#8B5E3C;--fondo:var(--marfil);--sidebar-bg:var(--chocolate-oscuro);--card-bg:#ffffff;--texto:#2D1B0E;--texto-claro:#5A3A28;--borde:#E8D5C4;--sombra:0 4px 12px rgba(74,44,26,0.08)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--fondo);color:var(--texto)}button,input,select{font:inherit}button{cursor:pointer;border:0}
+.app{display:flex;min-height:100vh}
+.sidebar{width:260px;background:var(--sidebar-bg);color:#d1d5db;padding:22px 15px;position:fixed;inset:0 auto 0 0;z-index:30;display:flex;flex-direction:column;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:11px;padding:5px 10px 25px;color:#fff}
+.brand-icon{width:42px;height:42px;border-radius:12px;background:var(--chocolate);display:grid;place-items:center;font-size:22px}
+.brand b{display:block;font-size:17px}.brand small{color:#b8957a;font-size:11px}
+.sidebar nav{display:grid;gap:5px}
+.nav-btn{background:transparent;color:#aeb9c9;text-align:left;padding:12px 13px;border-radius:9px;display:flex;gap:12px;align-items:center;font-size:14px}
+.nav-btn:hover,.nav-btn.active{background:var(--chocolate);color:#fff}
+.nav-btn.active{box-shadow:inset 3px 0 #f5b895}
+.sidebar-bottom{margin-top:auto;padding:15px 10px;font-size:11px;color:#b8957a}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px}
+.main{margin-left:260px;width:calc(100% - 260px)}
+.topbar{height:72px;background:#fff;border-bottom:1px solid var(--borde);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:20}
+.breadcrumb{font-size:13px;color:var(--texto-claro)}
+.top-actions{display:flex;align-items:center;gap:18px}
+.icon-btn{position:relative;background:var(--crema);width:38px;height:38px;border-radius:10px}
+.icon-btn i{position:absolute;right:-3px;top:-4px;background:#ef4444;color:#fff;border-radius:50%;font-size:9px;font-style:normal;padding:3px 5px}
+.user-chip{display:flex;gap:9px;align-items:center}.user-chip small,.user-chip b{display:block}
+.user-chip b{font-size:12px}.user-chip small{font-size:10px;color:var(--texto-claro)}
+.avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:var(--crema);color:var(--chocolate);font-size:11px;font-weight:700}
+.menu-toggle{display:none;background:none;font-size:22px}
+.content{padding:28px;max-width:1500px;margin:auto}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:24px}
+.page-head h1{margin:0 0 5px;color:var(--chocolate);font-size:27px}
+.page-head p{margin:0;color:var(--texto-claro);font-size:13px}
+.btn{padding:10px 15px;border-radius:9px;font-weight:600;font-size:13px}
+.primary{background:var(--chocolate);color:#fff}.secondary{background:var(--crema);color:var(--chocolate)}
+.danger{background:#fee2e2;color:#b91c1c}.success{background:#dcfce7;color:#15803d}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:var(--card-bg);border:1px solid var(--borde);border-radius:14px;padding:19px;box-shadow:var(--sombra)}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--texto-claro);font-size:12px}
+.stat-icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--crema);font-size:19px}
+.stat h2{margin:12px 0 3px;font-size:25px}
+.muted{font-size:11px;color:var(--texto-claro)}.positive{color:#16a34a}.negative{color:#dc2626}
+.grid-2{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-top:18px}
+.panel{background:var(--card-bg);border:1px solid var(--borde);border-radius:14px;padding:19px;box-shadow:var(--sombra)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;gap:10px;flex-wrap:wrap}
+.panel h3{margin:0;font-size:15px;color:var(--chocolate)}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.quick{border:1px solid var(--borde);background:var(--card-bg);border-radius:12px;padding:16px;text-align:left;transition:.15s}
+.quick:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(74,44,26,0.12)}
+.quick strong{display:block;margin-top:9px;font-size:12px}.quick span{font-size:24px}
+.bar-chart{height:235px;display:flex;align-items:end;gap:12px;padding:15px 5px 0}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:end}
+.bar{width:65%;min-height:5px;background:var(--chocolate);border-radius:6px 6px 2px 2px}
+.bar-col small{font-size:10px;color:var(--texto-claro);margin-top:7px}
+.bar-col b{font-size:9px;color:var(--texto-claro);margin-bottom:4px}
+.business-row{padding:12px 0;border-bottom:1px solid var(--borde)}.business-row:last-child{border:0}
+.business-line{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}
+.progress{height:7px;background:var(--crema);border-radius:9px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--chocolate)}
+.table-wrap{background:var(--card-bg);border:1px solid var(--borde);border-radius:14px;overflow:auto}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.input,.select{border:1px solid var(--borde);border-radius:9px;padding:10px 12px;background:#fff;outline:none;font-size:13px}
+.input:focus,.select:focus{border-color:var(--chocolate)}
+.search{min-width:260px}
+.table{width:100%;border-collapse:collapse;min-width:850px}
+.table th,.table td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--borde);font-size:12px}
+.table th{font-size:10px;text-transform:uppercase;color:var(--texto-claro);background:var(--crema)}
+.table tr:last-child td{border-bottom:0}
+.badge{display:inline-flex;padding:4px 8px;border-radius:99px;font-size:10px;font-weight:700}
+.badge-blue{background:#dbeafe;color:#1d4ed8}.badge-green{background:#dcfce7;color:#15803d}
+.badge-yellow{background:#fef3c7;color:#a16207}.badge-red{background:#fee2e2;color:#b91c1c}
+.badge-gray{background:#e5e7eb;color:#4b5563}.badge-purple{background:#e9d5ff;color:#6b21a8}
+.stock-low{color:#dc2626;background:#fee2e2;border-radius:7px;padding:4px 7px;font-weight:700}
+.stock-ok{font-weight:700}.actions{display:flex;gap:5px;align-items:center}
+.mini{padding:6px 8px;border-radius:7px;background:var(--crema);font-size:11px;color:var(--chocolate);display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:30px;box-sizing:border-box}
+.sale-layout{display:grid;grid-template-columns:1.4fr .8fr;gap:18px}
+.product-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.product-card{border:1px solid var(--borde);border-radius:10px;padding:12px;background:#fff;text-align:left}
+.product-card:hover{border-color:var(--chocolate)}.product-card b,.product-card small{display:block}
+.product-card small{color:var(--texto-claro);font-size:10px;margin-top:4px}
+.product-card .price{margin-top:9px;font-weight:800}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--borde);font-size:12px}
+.qty{display:flex;align-items:center;gap:5px}.qty button{width:23px;height:23px;border-radius:6px;background:var(--crema)}
+.total-box{margin-top:18px;padding-top:15px;border-top:1px solid var(--borde)}
+.total-row{display:flex;justify-content:space-between;margin:8px 0;font-size:13px}.total-row.total{font-size:20px;font-weight:800}
+.payment{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.pay{padding:10px 6px;border:1px solid var(--borde);background:#fff;border-radius:8px;font-size:11px;text-align:center}
+.pay.active{border-color:var(--chocolate);background:var(--crema);color:var(--chocolate);font-weight:700}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;font-size:11px;font-weight:700;margin-bottom:6px;color:var(--chocolate)}
+.field.full{grid-column:1/-1}
+.modal-backdrop{position:fixed;inset:0;background:#0f172a80;display:none;place-items:center;padding:20px;z-index:100}
+.modal-backdrop.show{display:grid}
+.modal{background:var(--card-bg);width:min(720px,100%);max-height:90vh;overflow:auto;border-radius:15px;padding:22px;box-shadow:0 25px 60px rgba(0,0,0,0.3)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-head h2{margin:0;font-size:19px;color:var(--chocolate)}
+.close{background:var(--crema);border-radius:8px;width:32px;height:32px}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px;flex-wrap:wrap}
+.metric-large{font-size:30px;font-weight:800;margin:10px 0}
+.legend{display:flex;gap:15px;font-size:10px;color:var(--texto-claro)}
+.ticket{max-width:390px;margin:auto;border:1px dashed var(--borde);padding:20px;font-family:monospace;background:var(--marfil)}
+.ticket h2{text-align:center;margin:0;color:var(--chocolate)}
+.ticket hr{border:0;border-top:1px dashed var(--borde)}
+.ticket-line{display:flex;justify-content:space-between;font-size:12px;margin:8px 0}
+.toast-container{position:fixed;right:20px;bottom:20px;z-index:200;display:grid;gap:8px}
+.toast{background:var(--chocolate-oscuro);color:#fff;padding:12px 16px;border-radius:9px;font-size:12px;box-shadow:0 10px 30px rgba(0,0,0,0.3);animation:in .2s}
+.empty{text-align:center;padding:40px;color:var(--texto-claro);font-size:13px}
+.login-overlay{position:fixed;inset:0;background:rgba(74,44,26,0.92);display:grid;place-items:center;z-index:999}
+.login-box{background:var(--card-bg);padding:40px;border-radius:20px;width:380px;box-shadow:0 20px 60px rgba(0,0,0,0.5);text-align:center}
+.login-box .logo{font-size:80px;display:block;margin-bottom:10px;animation:flotar 3s ease-in-out infinite}
+.login-box h2{color:var(--chocolate);margin:10px 0 5px}
+.login-box .sub{color:var(--texto-claro);font-size:14px;margin-bottom:25px}
+.login-box .input{width:100%;margin-bottom:15px}.login-box .btn{width:100%}
+.login-box .demo-cred{font-size:11px;color:var(--texto-claro);margin-top:12px}
+@keyframes flotar{0%{transform:translateY(0)}50%{transform:translateY(-15px)}100%{transform:translateY(0)}}
+.suelto-panel{background:var(--crema);padding:15px;border-radius:10px;margin-bottom:15px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;align-items:end}
+.suelto-panel .field{margin:0}.suelto-panel .field label{font-size:10px}
+.suelto-panel .btn{height:38px;align-self:end}
+.proveedor-card{background:var(--card-bg);border:1px solid var(--borde);border-radius:14px;padding:18px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:8px}
+.proveedor-card .prov-empresa{font-size:11px;color:var(--chocolate);font-weight:700;text-transform:uppercase}
+.proveedor-card .prov-nombre{font-size:16px;font-weight:700;color:var(--chocolate);margin:2px 0}
+.proveedor-card .prov-tel{font-size:12px;color:var(--texto-claro)}
+.proveedor-card-actions{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:8px}
+.proveedor-card-actions .mini{width:100%;height:34px}
+.pedido-item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--borde);font-size:12px}
+.pedido-item:last-child{border-bottom:0}
+.summary-box{background:var(--crema);border-radius:12px;padding:16px;margin-top:14px}
+.summary-row{display:flex;justify-content:space-between;font-size:13px;margin:6px 0}
+.summary-row.total{font-size:18px;font-weight:800;border-top:2px solid var(--chocolate);padding-top:10px;margin-top:10px}
+.fiado-card{background:var(--card-bg);border:1px solid var(--borde);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer;transition:.15s}
+.fiado-card:hover{border-color:var(--chocolate);transform:translateY(-2px)}
+.fiado-card .fiado-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.fiado-card .fiado-cliente{font-weight:700;color:var(--chocolate);font-size:14px}
+.fiado-card .fiado-info{font-size:11px;color:var(--texto-claro)}
+.caja-fuerte-actions{display:flex;gap:6px;margin-top:8px}
+.estado-select{padding:6px 8px;font-size:11px;border-radius:7px;border:1px solid var(--borde);background:#fff}
+.devolucion-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-bottom:1px dashed var(--borde)}
+.devolucion-item:last-child{border-bottom:0}
+.welcome-empty{max-width:640px;margin:60px auto;text-align:center;padding:40px 30px;background:var(--card-bg);border:2px dashed var(--borde);border-radius:20px;box-shadow:var(--sombra)}
+.welcome-empty .icon{font-size:72px;display:block;margin-bottom:16px}
+.welcome-empty h2{color:var(--chocolate);margin:0 0 12px}
+.welcome-empty p{color:var(--texto-claro);font-size:14px;line-height:1.7;margin:0 0 20px}
+.welcome-steps{text-align:left;background:var(--crema);padding:18px 22px;border-radius:12px;margin-top:20px;font-size:13px;line-height:2}
+.welcome-steps b{color:var(--chocolate)}
+.welcome-steps ol{margin:0;padding-left:20px}
+.cats-picker{border:1px solid var(--borde);border-radius:10px;padding:12px;background:#fafafa;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;max-height:200px;overflow-y:auto}
+.cats-picker label{display:flex;align-items:center;gap:8px;font-size:12.5px;cursor:pointer;text-transform:none;color:var(--texto);font-weight:500;padding:6px 8px;border-radius:7px;background:#fff;border:1px solid var(--borde);transition:.15s}
+.cats-picker label:hover{border-color:var(--chocolate);background:var(--crema)}
+.cats-picker input[type=checkbox]{width:15px;height:15px;accent-color:var(--chocolate);flex:0 0 auto}
+.cats-picker small{color:var(--texto-claro);font-size:10.5px;margin-left:auto}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:repeat(2,1fr)}.sale-layout,.grid-2{grid-template-columns:1fr}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:none}.main{margin-left:0;width:100%}.menu-toggle{display:block}.topbar{padding:0 15px}.user-chip div:last-child{display:none}.content{padding:18px}.cards{grid-template-columns:1fr 1fr}.page-head{flex-direction:column}.product-picker{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.suelto-panel{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.cards,.quick-grid,.product-picker{grid-template-columns:1fr}.top-actions{gap:8px}.content{padding:14px}.stat h2{font-size:21px}.login-box{width:90%}.payment{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-<!-- ===== LOGIN OVERLAY ===== -->
+
 <div class="login-overlay" id="loginOverlay">
   <div class="login-box">
     <span class="logo">🏪</span>
@@ -34,23 +165,22 @@
       <input class="input" type="text" placeholder="Usuario" id="loginUser" value="admin" required>
       <input class="input" type="password" placeholder="Contraseña" id="loginPass" value="admin" required>
       <button class="btn primary" type="submit">Ingresar</button>
-      <div class="demo-cred">Prueba: admin / admin · empleado / 1234</div>
+      <div class="demo-cred">Prueba: admin / admin</div>
     </form>
   </div>
 </div>
 
-<!-- ===== APP PRINCIPAL ===== -->
 <div class="app" id="app" style="display:none">
   <aside class="sidebar" id="sidebar">
     <div class="brand"><div class="brand-icon">🏪</div><div><b>Mi Tiendita</b><small>Inventario & POS</small></div></div>
     <nav>
-      <button class="nav-btn active" data-view="bienvenida">👋 <span>Bienvenida</span></button>
-      <button class="nav-btn" data-view="dashboard">📊 <span>Dashboard</span></button>
+      <button class="nav-btn active" data-view="dashboard">📊 <span>Dashboard</span></button>
       <button class="nav-btn" data-view="ventas">💰 <span>Ventas</span></button>
       <button class="nav-btn" data-view="productos">📦 <span>Productos</span></button>
       <button class="nav-btn" data-view="categorias">🏷️ <span>Categorías</span></button>
       <button class="nav-btn" data-view="unidades">🏪 <span>Unidades</span></button>
-      <button class="nav-btn" data-view="proveedores">🚚 <span>Proveedores</span></button>
+      <button class="nav-btn" data-view="proveedores">🏢 <span>Proveedores</span></button>
+      <button class="nav-btn" data-view="pedidos">🚚 <span>Pedidos</span></button>
       <button class="nav-btn" data-view="caja">💵 <span>Caja</span></button>
       <button class="nav-btn" data-view="tickets">🧾 <span>Tickets</span></button>
       <button class="nav-btn" data-view="reportes">📊 <span>Reportes</span></button>
@@ -65,7 +195,7 @@
   <main class="main">
     <header class="topbar">
       <button class="menu-toggle" id="menuToggle">☰</button>
-      <div><div class="breadcrumb">Mi Tiendita / <strong id="pageTitle">Bienvenida</strong></div></div>
+      <div><div class="breadcrumb">Mi Tiendita / <strong id="pageTitle">Dashboard</strong></div></div>
       <div class="top-actions">
         <button class="icon-btn" id="notificationBtn">🔔<i id="alertCount">0</i></button>
         <div class="user-chip"><div class="avatar" id="userAvatar">AD</div><div><b id="userNameDisplay">Administrador</b><small id="userRoleSmall">SUPERADMIN</small></div></div>
@@ -76,125 +206,86 @@
 </div>
 
 <div class="toast-container" id="toasts"></div>
-<div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal" id="modal"></div>
-</div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"></div></div>
 
 <script>
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 
-// ============================================================
-// STATE REINICIADO PARA PRUEBAS
-// ============================================================
 const state = {
   currentUser: null,
-  users: [
-    { username: 'admin', password: 'admin', role: 'SUPERADMIN' },
-    { username: 'empleado', password: '1234', role: 'EMPLEADO' }
-  ],
-  view: 'bienvenida',
+  users: [{ username: 'admin', password: 'admin', role: 'SUPERADMIN' }],
+  view: 'dashboard',
   payment: 'Efectivo',
   cart: [],
   cajaFuerte: 0,
-  units: [
-    { id: 1, code: 'BOD', name: 'Bodega', desc: 'Productos de consumo diario', active: true },
-    { id: 2, code: 'LIB', name: 'Librería', desc: 'Útiles y artículos escolares', active: true }
-  ],
-  cats: [
-    { id: 1, code: 'BOD-BEB', name: 'Bebidas', unit: 'BOD' },
-    { id: 2, code: 'BOD-GAL', name: 'Galletas', unit: 'BOD' },
-    { id: 3, code: 'BOD-LAC', name: 'Lácteos', unit: 'BOD' },
-    { id: 4, code: 'LIB-CUA', name: 'Cuadernos', unit: 'LIB' },
-    { id: 5, code: 'LIB-ESC', name: 'Escritura', unit: 'LIB' },
-    { id: 6, code: 'LIB-ART', name: 'Arte', unit: 'LIB' }
-  ],
-  products: [
-    { id: 1, code: 'BOD-BEB-0001', name: 'Inca Kola 500ml', cat: 'BOD-BEB', unit: 'BOD', buy: 1.8, price: 3.5, stock: 24, stockMinimo: 5, fechaVencimiento: '2026-12-31', marca: 'Inca Kola' },
-    { id: 2, code: 'BOD-BEB-0002', name: 'Coca Cola 500ml', cat: 'BOD-BEB', unit: 'BOD', buy: 1.9, price: 3.5, stock: 15, stockMinimo: 5, fechaVencimiento: '2026-12-31', marca: 'Coca-Cola' },
-    { id: 3, code: 'BOD-GAL-0001', name: 'Galletas Oreo', cat: 'BOD-GAL', unit: 'BOD', buy: 1.5, price: 2.5, stock: 3, stockMinimo: 5, fechaVencimiento: '2026-10-15', marca: 'Oreo' },
-    { id: 4, code: 'BOD-LAC-0001', name: 'Leche Gloria', cat: 'BOD-LAC', unit: 'BOD', buy: 3.2, price: 4.5, stock: 8, stockMinimo: 5, fechaVencimiento: '2026-09-20', marca: 'Gloria' },
-    { id: 5, code: 'LIB-CUA-0001', name: 'Cuaderno A4', cat: 'LIB-CUA', unit: 'LIB', buy: 5, price: 8, stock: 25, stockMinimo: 5, fechaVencimiento: '', marca: 'Norma' },
-    { id: 6, code: 'LIB-CUA-0002', name: 'Cuaderno cuadriculado', cat: 'LIB-CUA', unit: 'LIB', buy: 4.5, price: 7, stock: 12, stockMinimo: 5, fechaVencimiento: '', marca: 'Norma' },
-    { id: 7, code: 'LIB-ESC-0001', name: 'Lapicero azul', cat: 'LIB-ESC', unit: 'LIB', buy: .6, price: 1.5, stock: 2, stockMinimo: 5, fechaVencimiento: '', marca: 'Pilot' },
-    { id: 8, code: 'LIB-ESC-0002', name: 'Lápiz HB', cat: 'LIB-ESC', unit: 'LIB', buy: .5, price: 1.2, stock: 18, stockMinimo: 5, fechaVencimiento: '', marca: 'Faber' },
-    { id: 9, code: 'LIB-ART-0001', name: 'Colores x12', cat: 'LIB-ART', unit: 'LIB', buy: 4, price: 6.5, stock: 9, stockMinimo: 4, fechaVencimiento: '', marca: 'Faber' }
-  ],
-  tickets: [], // vacío para pruebas
-  movements: [], // vacío para pruebas
-  employees: [
-    { name: 'Administrador', user: 'admin', role: 'SUPERADMIN', active: true },
-    { name: 'Carlos Pérez', user: 'empleado', role: 'EMPLEADO', active: true }
-  ],
-  proveedores: [
-    { id: 1, nombre: 'Juan', apellido: 'Perez', empresa: 'Distribuidora ABC', telefono: '987654321' }
-  ],
-  pedidosProveedor: [] // vacío
+  units: [],
+  cats: [],
+  proveedores: [],
+  products: [],
+  tickets: [],
+  movements: [],
+  employees: [],
+  pedidos: []
 };
 
-// ============================================================
-// UTILITARIOS
-// ============================================================
 const money = n => 'S/ ' + Number(n || 0).toFixed(2);
-const unitName = c => state.units.find(x => x.code === c)?.name || c;
-const catName = c => state.cats.find(x => x.code === c)?.name || c;
+const unitName = id => state.units.find(x => x.id === id)?.name || '—';
+const catName = id => state.cats.find(x => x.id === id)?.name || '—';
+const provName = id => { const p = state.proveedores.find(x => x.id === id); return p ? `${p.nombre} ${p.apellido} · ${p.empresa}` : 'Sin proveedor'; };
 const hoy = () => new Date().toLocaleDateString('es-PE');
 const now = () => new Date().toLocaleString('es-PE');
+const dateInputVal = (d = new Date()) => d.toISOString().slice(0, 10);
 
-function getMovimientosDia() {
-  const dia = hoy();
-  return state.movements.filter(m => m.date.startsWith(dia));
-}
+function movimientosDia() { return state.movements.filter(m => m.date.startsWith(hoy())); }
 
 function efectivoActual() {
-  const movs = getMovimientosDia();
+  const movs = movimientosDia();
   let total = 0;
   movs.forEach(m => {
     if (m.type === 'APERTURA' || m.type === 'COBRO') total += m.amount;
-    if (m.type === 'REEMBOLSO' || m.type === 'RETIRO') total -= m.amount;
+    if (m.type === 'REEMBOLSO' || m.type === 'RETIRO' || m.type === 'DEPOSITO_CAJA_FUERTE') total -= m.amount;
   });
   return total;
 }
-
-function efectivoTotal() {
-  return efectivoActual() + state.cajaFuerte;
-}
-
-function alertsStock() {
-  return state.products.filter(p => p.stock <= p.stockMinimo).length;
-}
+function efectivoTotal() { return efectivoActual() + state.cajaFuerte; }
+function alertsStock() { return state.products.filter(p => p.stock <= p.stockMinimo).length; }
 
 function alertsVencimiento() {
-  const hoyDate = new Date();
-  hoyDate.setHours(0,0,0,0);
+  const hoyD = new Date(); hoyD.setHours(0,0,0,0);
   return state.products.filter(p => {
     if (!p.fechaVencimiento) return false;
-    const venc = new Date(p.fechaVencimiento);
-    venc.setHours(0,0,0,0);
-    const diff = (venc - hoyDate) / (1000*60*60*24);
+    const v = new Date(p.fechaVencimiento); v.setHours(0,0,0,0);
+    const diff = (v - hoyD) / 86400000;
     return diff >= 0 && diff <= 7;
   });
 }
 
 function totales() {
-  const completadas = state.tickets.filter(t => t.status === 'COMPLETADA' || t.status === 'POR PAGAR');
-  let sales = completadas.reduce((a,t) => a + t.total, 0);
-  let bod = completadas.reduce((a,t) => a + t.bod, 0);
-  let lib = completadas.reduce((a,t) => a + t.lib, 0);
+  const completas = state.tickets.filter(t => t.status === 'COMPLETADA' || t.status === 'POR PAGAR');
+  let sales = completas.reduce((a,t) => a + t.total, 0);
+  let bod = completas.reduce((a,t) => a + t.bod, 0);
+  let lib = completas.reduce((a,t) => a + t.lib, 0);
   let cost = 0;
-  completadas.forEach(t => t.items.forEach(i => {
-    let p = state.products.find(x => x.id === i.pid);
+  completas.forEach(t => t.items.forEach(i => {
+    if (i.devuelto) return;
+    const p = state.products.find(x => x.id === i.pid);
     if (p) cost += p.buy * i.qty;
   }));
   return { sales, bod, lib, cost, profit: sales - cost };
 }
 
+function fiadosTotales() {
+  const fiados = state.tickets.filter(t => t.status === 'POR PAGAR');
+  return { cantidad: fiados.length, monto: fiados.reduce((a,t) => a + t.total, 0), items: fiados };
+}
+
 function topProductos(limit = 5) {
   const map = {};
   state.tickets.forEach(t => t.items.forEach(i => {
+    if (i.devuelto) return;
     map[i.pid] = (map[i.pid] || 0) + i.qty;
   }));
-  const sorted = Object.entries(map).sort((a,b) => b[1] - a[1]);
-  return sorted.slice(0, limit).map(([pid, qty]) => {
+  return Object.entries(map).sort((a,b) => b[1] - a[1]).slice(0, limit).map(([pid, qty]) => {
     const p = state.products.find(x => x.id === +pid);
     return p ? { ...p, cantidadVendida: qty } : null;
   }).filter(Boolean);
@@ -202,65 +293,78 @@ function topProductos(limit = 5) {
 
 function diaMasMenosVentas() {
   const map = {};
-  state.tickets.forEach(t => {
-    const fecha = t.date.split(' ')[0];
-    map[fecha] = (map[fecha] || 0) + t.total;
-  });
-  const entries = Object.entries(map);
-  if (entries.length === 0) return { mas: null, menos: null };
-  const max = entries.reduce((a,b) => a[1] > b[1] ? a : b);
-  const min = entries.reduce((a,b) => a[1] < b[1] ? a : b);
-  return { mas: { fecha: max[0], total: max[1] }, menos: { fecha: min[0], total: min[1] } };
+  state.tickets.forEach(t => { const f = t.date.split(' ')[0]; map[f] = (map[f] || 0) + t.total; });
+  const e = Object.entries(map);
+  if (!e.length) return { mas: null, menos: null };
+  return { mas: { fecha: e.reduce((a,b)=>a[1]>b[1]?a:b)[0], total: Math.max(...e.map(x=>x[1])) },
+           menos: { fecha: e.reduce((a,b)=>a[1]<b[1]?a:b)[0], total: Math.min(...e.map(x=>x[1])) } };
 }
 
-// ============================================================
-// RENDER PRINCIPAL
-// ============================================================
+function recalcularTicket(t) {
+  let total = 0, bod = 0, lib = 0;
+  t.items.forEach(i => {
+    if (i.devuelto || i.qty <= 0) return;
+    const p = state.products.find(x => x.id === i.pid);
+    const precio = i.precio != null ? i.precio : (p ? p.price : 0);
+    const sub = i.qty * precio;
+    total += sub;
+    const uid = i.unitId || (p ? p.unitId : null);
+    const u = state.units.find(x => x.id === uid);
+    if (u && u.name === 'Bodega') bod += sub;
+    else if (u && u.name === 'Librería') lib += sub;
+    else bod += sub;
+  });
+  t.total = total; t.bod = bod; t.lib = lib;
+  if (t.total <= 0 && t.status !== 'ANULADA') t.status = 'ANULADA';
+}
+
+function sistemaVacio() {
+  return state.units.length === 0 && state.cats.length === 0 && state.products.length === 0 &&
+         state.proveedores.length === 0 && state.pedidos.length === 0 &&
+         state.tickets.length === 0 && state.movements.length === 0;
+}
+
 function render() {
   const titles = {
-    bienvenida: 'Bienvenida',
-    dashboard: 'Dashboard',
-    ventas: 'Ventas',
-    productos: 'Productos',
-    categorias: 'Categorías',
-    unidades: 'Unidades de negocio',
-    proveedores: 'Proveedores',
-    caja: 'Caja',
-    tickets: 'Historial de tickets',
-    reportes: 'Reportes',
-    empleados: 'Empleados'
+    dashboard:'Dashboard', ventas:'Ventas', productos:'Productos',
+    categorias:'Categorías', unidades:'Unidades de negocio', proveedores:'Proveedores',
+    pedidos:'Pedidos a Proveedores', caja:'Caja', tickets:'Historial de tickets',
+    reportes:'Reportes', empleados:'Empleados'
   };
-  $('#pageTitle').textContent = titles[state.view] || 'Inicio';
+  $('#pageTitle').textContent = titles[state.view] || 'Dashboard';
   $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === state.view));
-  const totalAlertas = alertsStock() + alertsVencimiento().length;
-  $('#alertCount').textContent = totalAlertas;
-  const pages = {
-    bienvenida: bienvenida,
-    dashboard: dashboard,
-    ventas: ventas,
-    productos: productos,
-    categorias: categorias,
-    unidades: unidades,
-    proveedores: proveedores,
-    caja: caja,
-    tickets: tickets,
-    reportes: reportes,
-    empleados: empleados
-  };
+  $('#alertCount').textContent = alertsStock() + alertsVencimiento().length;
+
+  if (sistemaVacio() && state.view === 'dashboard') {
+    $('#content').innerHTML = onboardingView(); bind(); return;
+  }
+  const pages = { dashboard, ventas, productos, categorias, unidades, proveedores, pedidos, caja, tickets, reportes, empleados };
   $('#content').innerHTML = pages[state.view] ? pages[state.view]() : '<div class="empty">Módulo en construcción</div>';
   bind();
 }
 
-// ============================================================
-// VISTAS
-// ============================================================
-function bienvenida() {
+function onboardingView() {
   return `
-    <div class="bienvenida">
-      <div class="logo">🏪</div>
-      <h1>Bienvenido a Mi Tiendita</h1>
-      <p>Librería y Bodega Familiar</p>
-      <button class="btn primary" data-view="dashboard" style="margin-top:20px">Ir al Dashboard</button>
+    <div class="welcome-empty">
+      <span class="icon">🏪</span>
+      <h2>¡Bienvenido a Mi Tiendita!</h2>
+      <p>Tu sistema está listo para configurarse. No hay datos aún — todo lo que ves lo crearás tú mismo.</p>
+      <div class="welcome-steps">
+        <b>Pasos sugeridos para empezar:</b>
+        <ol>
+          <li>Crea tus <b>Unidades de negocio</b> (ej. Bodega, Librería).</li>
+          <li>Crea tus <b>Categorías</b> (ej. Bebidas, Cuadernos).</li>
+          <li>Registra tus <b>Proveedores</b> y asígnales las categorías que proveen.</li>
+          <li>Registra tus <b>Productos</b> con stock y precios.</li>
+          <li>Haz la <b>Apertura de caja</b> del día.</li>
+          <li>¡Comienza a vender! 🎉</li>
+        </ol>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap">
+        <button class="btn primary" data-view="unidades">Ir a Unidades</button>
+        <button class="btn secondary" data-view="categorias">Ir a Categorías</button>
+        <button class="btn secondary" data-view="proveedores">Ir a Proveedores</button>
+      </div>
     </div>
   `;
 }
@@ -270,75 +374,329 @@ function dashboard() {
   const low = alertsStock();
   const venc = alertsVencimiento();
   const max = Math.max(t.bod, t.lib, 1);
-  const bars = [
-    ['Lun', 120], ['Mar', 185], ['Mié', 155], ['Jue', 220],
-    ['Vie', t.sales || 0], ['Sáb', 280], ['Dom', 0]
-  ];
-  const ultimos = state.tickets.slice(0, 3);
-  const ticketsHtml = ticketTable(ultimos, false);
-
+  const bars = [['Lun',0],['Mar',0],['Mié',0],['Jue',0],['Vie',t.sales||0],['Sáb',0],['Dom',0]];
+  const ultimos = state.tickets.slice(0,3);
+  const productosBajos = state.products.filter(p => p.stock <= p.stockMinimo);
   return `
-    <div class="page-head"><div><h1>Dashboard</h1><p>Resumen de tu bodega y librería.</p></div></div>
+    <div class="page-head"><div><h1>Dashboard</h1><p>Resumen general de tu bodega y librería.</p></div></div>
     <div class="cards">
-      <div class="stat"><div class="stat-top">Ventas de hoy <span class="stat-icon">💰</span></div><h2>${money(t.sales)}</h2><span class="positive">↑ 0%</span> <span class="muted">vs. ayer</span></div>
+      <div class="stat"><div class="stat-top">Ventas de hoy <span class="stat-icon">💰</span></div><h2>${money(t.sales)}</h2><span class="muted">—</span></div>
       <div class="stat"><div class="stat-top">Ventas Bodega <span class="stat-icon">🛒</span></div><h2>${money(t.bod)}</h2><span class="muted">${t.sales ? Math.round(t.bod/t.sales*100) : 0}% del total</span></div>
       <div class="stat"><div class="stat-top">Ventas Librería <span class="stat-icon">📚</span></div><h2>${money(t.lib)}</h2><span class="muted">${t.sales ? Math.round(t.lib/t.sales*100) : 0}% del total</span></div>
-      <div class="stat"><div class="stat-top">Stock bajo <span class="stat-icon">⚠️</span></div><h2>${low + venc.length}</h2><span class="negative">${low} stock bajo · ${venc.length} vencimiento</span></div>
+      <div class="stat" style="border-left:4px solid #dc2626"><div class="stat-top">Stock bajo <span class="stat-icon">⚠️</span></div><h2>${low + venc.length}</h2><span class="negative">${low} stock bajo · ${venc.length} por vencer</span></div>
     </div>
-    <div class="panel" style="margin-top:18px">
-      <div class="panel-head"><h3>Acciones rápidas</h3></div>
-      <div class="quick-grid">
-        <button class="quick" data-action="product"><span>📦</span><strong>Nuevo producto</strong><small class="muted">Registrar inventario</small></button>
-        <button class="quick" data-action="employee"><span>👤</span><strong>Añadir empleado</strong><small class="muted">Gestionar permisos</small></button>
-        <button class="quick" data-action="sale"><span>💵</span><strong>Nueva venta</strong><small class="muted">Punto de venta</small></button>
-        <button class="quick" data-view="proveedores"><span>🚚</span><strong>Ver proveedores</strong><small class="muted">Pedidos</small></button>
-      </div>
-    </div>
+    ${productosBajos.length ? `<div class="panel" style="margin-top:18px;border-left:4px solid #dc2626"><div class="panel-head"><h3>⚠️ Productos que requieren pedido urgente</h3><button class="btn primary" data-view="pedidos">Ir a Pedidos</button></div><div class="table-wrap"><table class="table"><thead><tr><th>Producto</th><th>Stock</th><th>Mínimo</th><th>Proveedor sugerido</th><th>Acción</th></tr></thead><tbody>${productosBajos.map(p => `<tr><td><b>${p.name}</b></td><td><span class="stock-low">⚠ ${p.stock}</span></td><td>${p.stockMinimo}</td><td>${p.proveedorId ? provName(p.proveedorId) : '<span class="muted">Sin asignar</span>'}</td><td><button class="mini" data-pedir="${p.proveedorId||''}" data-producto="${p.id}">📦 Pedir</button></td></tr>`).join('')}</tbody></table></div></div>` : ''}
+    <div class="panel" style="margin-top:18px"><div class="panel-head"><h3>Acciones rápidas</h3></div><div class="quick-grid">
+      <button class="quick" data-action="product"><span>📦</span><strong>Nuevo producto</strong><small class="muted">Registrar inventario</small></button>
+      <button class="quick" data-action="employee"><span>👤</span><strong>Añadir empleado</strong><small class="muted">Gestionar permisos</small></button>
+      <button class="quick" data-action="sale"><span>💵</span><strong>Nueva venta</strong><small class="muted">Punto de venta</small></button>
+      <button class="quick" data-view="pedidos"><span>🚚</span><strong>Ver pedidos</strong><small class="muted">Proveedores</small></button>
+    </div></div>
     <div class="grid-2">
       <div class="panel"><div class="panel-head"><h3>Ventas de la semana</h3><span class="legend"><span>Ventas</span></span></div><div class="bar-chart">${bars.map(x => `<div class="bar-col"><b>${money(x[1])}</b><div class="bar" style="height:${Math.max(4, x[1]/300*175)}px"></div><small>${x[0]}</small></div>`).join('')}</div></div>
-      <div class="panel"><div class="panel-head"><h3>Ventas por unidad</h3></div><div class="business-row"><div class="business-line"><span>🛒 Bodega</span><b>${money(t.bod)}</b></div><div class="progress"><span style="width:${t.bod/max*100}%"></span></div></div><div class="business-row"><div class="business-line"><span>📚 Librería</span><b>${money(t.lib)}</b></div><div class="progress"><span style="width:${t.lib/max*100}%"></span></div></div><div style="margin-top:18px;padding:14px;background:var(--crema);border-radius:10px"><small class="muted">Ganancia bruta</small><div class="metric-large">${money(t.profit)}</div><small class="positive">Ventas - costo de productos</small></div></div>
+      <div class="panel"><div class="panel-head"><h3>Ventas por unidad</h3></div>
+        <div class="business-row"><div class="business-line"><span>🛒 Bodega</span><b>${money(t.bod)}</b></div><div class="progress"><span style="width:${t.bod/max*100}%"></span></div></div>
+        <div class="business-row"><div class="business-line"><span>📚 Librería</span><b>${money(t.lib)}</b></div><div class="progress"><span style="width:${t.lib/max*100}%"></span></div></div>
+        <div style="margin-top:18px;padding:14px;background:var(--crema);border-radius:10px"><small class="muted">Ganancia bruta</small><div class="metric-large">${money(t.profit)}</div><small class="positive">Ventas - costo</small></div>
+      </div>
     </div>
-    ${venc.length ? `<div class="panel" style="margin-top:18px;border-left:4px solid #dc2626"><div class="panel-head"><h3>⚠️ Productos próximos a vencer (7 días)</h3></div><div class="table-wrap"><table class="table"><thead><tr><th>Producto</th><th>Fecha vencimiento</th><th>Marca</th></tr></thead><tbody>${venc.map(p => `<tr><td>${p.name}</td><td>${p.fechaVencimiento}</td><td>${p.marca || '-'}</td></tr>`).join('')}</tbody></table></div></div>` : ''}
-    <div class="panel" style="margin-top:18px"><div class="panel-head"><h3>Últimos tickets</h3><button class="btn secondary" data-view="tickets">Ver todos</button></div>${ticketsHtml}</div>
+    ${venc.length ? `<div class="panel" style="margin-top:18px;border-left:4px solid #dc2626"><div class="panel-head"><h3>⚠️ Próximos a vencer (7 días)</h3></div><div class="table-wrap"><table class="table"><thead><tr><th>Producto</th><th>Vencimiento</th><th>Marca</th></tr></thead><tbody>${venc.map(p => `<tr><td>${p.name}</td><td>${p.fechaVencimiento}</td><td>${p.marca||'-'}</td></tr>`).join('')}</tbody></table></div></div>` : ''}
+    <div class="panel" style="margin-top:18px"><div class="panel-head"><h3>Últimos tickets</h3><button class="btn secondary" data-view="tickets">Ver todos</button></div>${ticketTable(ultimos, false)}</div>
   `;
 }
 
 function ticketTable(arr, compact = false) {
   if (!arr.length) return `<div class="empty">No hay tickets registrados.</div>`;
-  return `<div class="table-wrap"><table class="table"><thead><tr><th>Ticket</th><th>Fecha</th><th>Bodega</th><th>Librería</th><th>Total</th><th>Pago</th><th>Estado</th>${compact ? '' : '<th>Acciones</th>'}</tr></thead><tbody>${arr.map(t => `<tr><td><b>#${t.id}</b></td><td>${t.date}</td><td>${money(t.bod)}</td><td>${money(t.lib)}</td><td><b>${money(t.total)}</b></td><td>${t.payment}</td><td><span class="badge ${t.status === 'COMPLETADA' ? 'badge-green' : t.status === 'POR PAGAR' ? 'badge-yellow' : 'badge-red'}">${t.status}</span></td>${compact ? '' : `<td><button class="mini" data-ticket="${t.id}">👁 Ver</button></td>`}</tr>`).join('')}</tbody></table></div>`;
+  return `<div class="table-wrap"><table class="table"><thead><tr>
+    <th>Ticket</th><th>Fecha</th><th>Cliente</th><th>Bodega</th><th>Librería</th><th>Total</th><th>Pago</th><th>Estado</th>${compact?'':'<th>Acciones</th>'}
+  </tr></thead><tbody>${arr.map(t => {
+    const puedeDevolver = t.items.some(i => !i.devuelto && i.qty > 0) && t.status !== 'ANULADA';
+    const tieneDev = t.devoluciones && t.devoluciones.length;
+    return `<tr>
+      <td><b>#${t.id}</b>${tieneDev ? ` <span class="badge badge-red" style="font-size:9px">↩${t.devoluciones.length}</span>` : ''}</td>
+      <td>${t.date}</td>
+      <td>${t.cliente ? `${t.cliente.nombre} ${t.cliente.apellido}` : '<span class="muted">—</span>'}</td>
+      <td>${money(t.bod)}</td><td>${money(t.lib)}</td>
+      <td><b>${money(t.total)}</b></td>
+      <td>${t.payment}</td>
+      <td><span class="badge ${t.status==='COMPLETADA'?'badge-green':t.status==='POR PAGAR'?'badge-yellow':'badge-red'}">${t.status}</span></td>
+      ${compact?'':`<td><div class="actions">
+        <button class="mini" data-ticket="${t.id}">👁 Ver</button>
+        ${puedeDevolver ? `<button class="mini" data-devolver="${t.id}" style="background:#fef3c7;color:#a16207">↩ Devolver</button>` : ''}
+      </div></td>`}
+    </tr>`;
+  }).join('')}</tbody></table></div>`;
 }
 
 function productos() {
-  return `
-    <div class="page-head"><div><h1>Productos</h1><p>Control de inventario con fecha de vencimiento y marca.</p></div><button class="btn primary" data-action="product">＋ Nuevo producto</button></div>
-    <div class="toolbar"><input class="input search" id="productSearch" placeholder="🔎 Buscar..."><select class="select" id="unitFilter"><option value="">Todas las unidades</option>${state.units.map(u => `<option value="${u.code}">${u.name}</option>`).join('')}</select><select class="select" id="stockFilter"><option value="">Todos</option><option value="low">Stock bajo</option><option value="out">Agotados</option></select></div>
-    <div class="table-wrap"><table class="table"><thead><tr><th>Código</th><th>Producto</th><th>Marca</th><th>Unidad</th><th>Categoría</th><th>Compra</th><th>Venta</th><th>Stock</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="productRows">${productRows(state.products)}</tbody></table></div>
-  `;
+  const sinConfig = state.units.length === 0 || state.cats.length === 0;
+  return `<div class="page-head"><div><h1>Productos</h1><p>Control de inventario con fecha de vencimiento, marca y proveedor.</p></div><button class="btn primary" data-action="product">＋ Nuevo producto</button></div>
+    ${sinConfig ? `<div class="panel" style="border-left:4px solid #a16207;margin-bottom:15px"><div class="panel-head" style="margin-bottom:8px"><h3>⚠️ Configuración previa requerida</h3></div><p style="margin:0;font-size:13px;line-height:1.7">Antes de registrar productos necesitas tener al menos <b>una Unidad de negocio</b> y <b>una Categoría</b>.<br>
+      ${state.units.length === 0 ? '<button class="btn primary" style="margin-top:10px" data-view="unidades">Crear Unidades ahora</button>' : ''}
+      ${state.cats.length === 0 ? '<button class="btn primary" style="margin-top:10px;margin-left:6px" data-view="categorias">Crear Categorías ahora</button>' : ''}
+    </p></div>` : ''}
+    <div class="toolbar">
+      <input class="input search" id="productSearch" placeholder="🔎 Buscar...">
+      <select class="select" id="unitFilter"><option value="">Todas las unidades</option>${state.units.map(u => `<option value="${u.id}">${u.name}</option>`).join('')}</select>
+      <select class="select" id="stockFilter"><option value="">Todos los stocks</option><option value="low">Stock bajo</option><option value="out">Agotados</option></select>
+    </div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Producto</th><th>Marca</th><th>Proveedor</th><th>Unidad</th><th>Categoría</th><th>Compra</th><th>Venta</th><th>Stock</th><th>Acciones</th></tr></thead><tbody id="productRows">${productRows(state.products)}</tbody></table></div>`;
 }
 
 function productRows(arr) {
-  return arr.map(p => `
-    <tr>
-      <td><b>${p.code}</b></td>
-      <td>${p.name}</td>
-      <td>${p.marca || '-'}</td>
-      <td><span class="badge ${p.unit === 'BOD' ? 'badge-blue' : 'badge-yellow'}">${unitName(p.unit)}</span></td>
-      <td>${catName(p.cat)}</td>
-      <td>${money(p.buy)}</td>
-      <td>${money(p.price)}</td>
-      <td>${p.stock <= p.stockMinimo ? `<span class="stock-low">⚠ ${p.stock}</span>` : `<span class="stock-ok">${p.stock}</span>`}<small class="muted"> / mín. ${p.stockMinimo}</small></td>
-      <td><span class="badge ${p.stock === 0 ? 'badge-red' : p.stock <= p.stockMinimo ? 'badge-yellow' : 'badge-green'}">${p.stock === 0 ? 'AGOTADO' : p.stock <= p.stockMinimo ? 'STOCK BAJO' : 'DISPONIBLE'}</span></td>
-      <td><div class="actions"><button class="mini" data-edit="${p.id}">✎</button><button class="mini" data-restock="${p.id}">＋</button></div></td>
-    </tr>
-  `).join('') || `<tr><td colspan="10" class="empty">No hay productos.</td></tr>`;
+  if (!arr.length) return `<tr><td colspan="9" class="empty">No hay productos registrados aún. Presiona "Nuevo producto" para comenzar.</td></tr>`;
+  return arr.map(p => `<tr>
+    <td><b>${p.name}</b></td>
+    <td>${p.marca || '-'}</td>
+    <td>${p.proveedorId ? provName(p.proveedorId) : '<span class="muted">Sin asignar</span>'}</td>
+    <td>${unitName(p.unitId)}</td>
+    <td>${catName(p.catId)}</td>
+    <td>${money(p.buy)}</td>
+    <td>${money(p.price)}</td>
+    <td>${p.stock <= p.stockMinimo ? `<span class="stock-low">⚠ ${p.stock}</span>` : `<span class="stock-ok">${p.stock}</span>`}<small class="muted"> / mín. ${p.stockMinimo}</small></td>
+    <td><div class="actions">
+      <button class="mini" data-edit="${p.id}" title="Editar">✎</button>
+      <button class="mini" data-restock="${p.id}" title="Agregar stock">＋</button>
+      <button class="mini" data-del-product="${p.id}" style="background:#fee2e2;color:#b91c1c" title="Eliminar">🗑</button>
+    </div></td>
+  </tr>`).join('');
 }
 
 function categorias() {
-  return `<div class="page-head"><div><h1>Categorías</h1><p>Cada categoría tiene código y nombre independientes.</p></div><button class="btn primary" data-action="category">＋ Nueva categoría</button></div><div class="table-wrap"><table class="table"><thead><tr><th>Código</th><th>Nombre</th><th>Unidad</th><th>Productos</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>${state.cats.map(c => `<tr><td><b>${c.code}</b></td><td>${c.name}</td><td>${unitName(c.unit)}</td><td>${state.products.filter(p => p.cat === c.code).length}</td><td><span class="badge badge-green">ACTIVA</span></td><td><button class="mini" data-edit-cat="${c.id}">✎</button></td></tr>`).join('')}</tbody></table></div>`;
+  const sinUnidades = state.units.length === 0;
+  return `<div class="page-head"><div><h1>Categorías</h1><p>Organiza tus productos por categorías.</p></div><button class="btn primary" data-action="category">＋ Nueva categoría</button></div>
+    ${sinUnidades ? `<div class="panel" style="border-left:4px solid #a16207"><div class="panel-head" style="margin-bottom:8px"><h3>⚠️ Necesitas crear una Unidad de negocio</h3></div><p style="margin:0;font-size:13px;line-height:1.7">Las categorías pertenecen a una unidad de negocio. Primero crea al menos una.</p><button class="btn primary" style="margin-top:12px" data-view="unidades">Ir a Unidades</button></div>` :
+    (state.cats.length ? `<div class="table-wrap"><table class="table" style="min-width:auto"><thead><tr><th>Nombre</th><th>Unidad de negocio</th><th>Productos</th><th>Proveedores</th><th>Acciones</th></tr></thead><tbody>${state.cats.map(c => {
+      const cant = state.products.filter(p => p.catId === c.id).length;
+      const provs = state.proveedores.filter(p => (p.catIds||[]).includes(c.id)).length;
+      return `<tr>
+        <td><b>${c.name}</b></td>
+        <td>${unitName(c.unitId)}</td>
+        <td>${cant}</td>
+        <td>${provs}</td>
+        <td><div class="actions">
+          <button class="mini" data-edit-cat="${c.id}" title="Editar">✎</button>
+          <button class="mini" data-del-cat="${c.id}" style="background:#fee2e2;color:#b91c1c" title="Eliminar">🗑</button>
+        </div></td>
+      </tr>`;
+    }).join('')}</tbody></table></div>` :
+    '<div class="panel"><div class="empty">No hay categorías creadas. Presiona "Nueva categoría" para comenzar.</div></div>')}`;
 }
 
 function unidades() {
-  return `<div class="page-head"><div><h1>Unidades de negocio</h1><p>Separación contable y operativa.</p></div><button class="btn primary" data-action="unit">＋ Nueva unidad</button></div><div class="cards">${state.units.map(u => `<div class="stat"><div class="stat-top">${u.code}<span class="stat-icon">${u.code === 'BOD' ? '🛒' : '📚'}</span></div><h2>${u.name}</h2><p class="muted">${u.desc}</p><b>${state.products.filter(p => p.unit === u.code).length} productos</b></div>`).join('')}</div>`;
+  return `<div class="page-head"><div><h1>Unidades de negocio</h1><p>Separa contable y operativamente tus líneas de negocio.</p></div><button class="btn primary" data-action="unit">＋ Nueva unidad</button></div>
+    ${state.units.length ? `<div class="table-wrap"><table class="table" style="min-width:auto"><thead><tr><th>Nombre</th><th>Descripción</th><th>Categorías</th><th>Productos</th><th>Acciones</th></tr></thead><tbody>${state.units.map(u => {
+      const cantProd = state.products.filter(p => p.unitId === u.id).length;
+      const cantCat = state.cats.filter(c => c.unitId === u.id).length;
+      return `<tr>
+        <td><b>${u.name}</b></td>
+        <td>${u.desc || '-'}</td>
+        <td>${cantCat}</td>
+        <td>${cantProd}</td>
+        <td><div class="actions">
+          <button class="mini" data-edit-unit="${u.id}" title="Editar">✎</button>
+          <button class="mini" data-del-unit="${u.id}" style="background:#fee2e2;color:#b91c1c" title="Eliminar">🗑</button>
+        </div></td>
+      </tr>`;
+    }).join('')}</tbody></table></div>` :
+    '<div class="panel"><div class="empty">No hay unidades de negocio registradas.<br>Presiona "Nueva unidad" para crear la primera (por ejemplo: Bodega).</div></div>'}`;
+}
+
+function proveedores() {
+  return `<div class="page-head"><div><h1>Proveedores</h1><p>Registra y administra a tus proveedores, indicando qué categorías proveen.</p></div><button class="btn primary" data-action="proveedor">＋ Nuevo proveedor</button></div>
+    <div class="toolbar">
+      <input class="input search" id="filtroProvNombre" placeholder="🔎 Buscar por nombre, empresa, categoría o producto...">
+      <select class="select" id="filtroProvCat">
+        <option value="">Todas las categorías</option>
+        ${state.cats.map(c => `<option value="${c.id}">${c.name} · ${unitName(c.unitId)}</option>`).join('')}
+      </select>
+    </div>
+    ${state.proveedores.length ? `<div id="proveedoresGrid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(320px,1fr));gap:14px">
+      ${state.proveedores.map(prov => {
+        const productos = state.products.filter(p => p.proveedorId === prov.id);
+        const catsProv = (prov.catIds || []).map(cid => state.cats.find(c => c.id === cid)).filter(Boolean);
+        const searchStr = (prov.nombre + ' ' + prov.apellido + ' ' + prov.empresa + ' ' + catsProv.map(c => c.name).join(' ') + ' ' + productos.map(p => p.name + ' ' + (p.marca||'')).join(' ')).toLowerCase();
+        const catsIdsStr = (prov.catIds || []).join(',');
+        const prodsStr = productos.map(p => p.name.toLowerCase()).join('|');
+        return `<div class="proveedor-card" data-prov-search="${searchStr}" data-prov-cats="${catsIdsStr}" data-prov-products="${prodsStr}">
+          <div>
+            <div class="prov-empresa">${prov.empresa}</div>
+            <div class="prov-nombre">${prov.nombre} ${prov.apellido}</div>
+            <div class="prov-tel">📞 ${prov.telefono}${prov.email ? ' · ✉️ ' + prov.email : ''}</div>
+            ${prov.direccion ? `<div class="prov-tel">📍 ${prov.direccion}</div>` : ''}
+          </div>
+          <div>
+            <small class="muted">Categorías que provee (${catsProv.length}):</small>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px">
+              ${catsProv.length ? catsProv.map(c => `<span class="badge badge-purple" style="font-size:10px">🏷️ ${c.name}</span>`).join('') : '<span class="muted">Sin categorías asignadas</span>'}
+            </div>
+          </div>
+          <div>
+            <small class="muted">Productos que suministra (${productos.length}):</small>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px">
+              ${productos.length ? productos.map(p => `<span style="font-size:10px;background:var(--crema);color:var(--chocolate);padding:3px 8px;border-radius:99px">${p.name}</span>`).join('') : '<span class="muted">Sin productos asignados</span>'}
+            </div>
+          </div>
+          <div class="proveedor-card-actions">
+            <button class="mini" data-edit-prov="${prov.id}">✎ Editar</button>
+            <button class="mini" data-del-prov="${prov.id}" style="background:#fee2e2;color:#b91c1c">🗑</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>` :
+    '<div class="panel"><div class="empty">No hay proveedores registrados aún. Presiona "Nuevo proveedor" para comenzar.</div></div>'}`;
+}
+
+function pedidos() {
+  const pedidos = state.pedidos.slice().sort((a,b) => b.id - a.id);
+  return `
+    <div class="page-head">
+      <div><h1>Pedidos a Proveedores</h1><p>Registra y consulta los pedidos realizados a tus proveedores.</p></div>
+      <button class="btn primary" data-action="nuevo-pedido">＋ Nuevo Pedido</button>
+    </div>
+    ${state.proveedores.length === 0 ? `<div class="panel" style="border-left:4px solid #a16207;margin-bottom:18px"><div class="panel-head" style="margin-bottom:8px"><h3>⚠️ No hay proveedores registrados</h3></div><p style="margin:0;font-size:13px;line-height:1.7">Antes de crear pedidos necesitas tener al menos un proveedor en el sistema.</p><button class="btn primary" style="margin-top:12px" data-view="proveedores">Ir a Proveedores</button></div>` : ''}
+    <div class="toolbar">
+      <select class="select" id="filtroProveedor">
+        <option value="">Todos los proveedores</option>
+        ${state.proveedores.map(p => `<option value="${p.id}">${p.empresa}</option>`).join('')}
+      </select>
+      <select class="select" id="filtroEstadoPedido">
+        <option value="">Todos los estados</option>
+        <option value="Pendiente">Pendiente</option>
+        <option value="Enviado">Enviado</option>
+        <option value="Recibido">Recibido</option>
+        <option value="Cancelado">Cancelado</option>
+      </select>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>📋 Historial de Pedidos</h3><small class="muted">${pedidos.length} pedidos registrados</small></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>#</th><th>Fecha</th><th>Proveedor</th><th>Productos</th><th>Total</th><th>Días demora</th><th>Entrega est.</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="pedidosRows">
+            ${pedidos.length ? pedidos.map(p => {
+              const prov = state.proveedores.find(x => x.id === p.proveedorId);
+              return `<tr>
+                <td><b>#${p.id}</b></td><td>${p.fecha}</td><td>${prov ? prov.empresa : '-'}</td>
+                <td>${p.productos.length} item(s)</td><td><b>${money(p.total)}</b></td>
+                <td>${p.diasDemora} día(s)</td><td>${p.fechaEntregaEstimada}</td>
+                <td><span class="badge ${estadoPedidoBadge(p.estado)}">${p.estado}</span></td>
+                <td><button class="mini" data-ver-pedido="${p.id}">👁 Ver</button></td>
+              </tr>`;
+            }).join('') : `<tr><td colspan="9" class="empty">Sin pedidos registrados aún</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function estadoPedidoBadge(estado) {
+  return estado === 'Recibido' ? 'badge-green' :
+         estado === 'Pendiente' ? 'badge-yellow' :
+         estado === 'Enviado' ? 'badge-blue' : 'badge-red';
+}
+
+function caja() {
+  const actual = efectivoActual();
+  const total = efectivoTotal();
+  const movs = movimientosDia();
+  const apertura = movs.find(m => m.type === 'APERTURA');
+  const inicial = apertura ? apertura.amount : 0;
+  const cobros = state.tickets.filter(t => t.date.startsWith(hoy()) && t.status === 'COMPLETADA');
+  const efectivoCobros = cobros.filter(t => t.payment === 'Efectivo').reduce((a,t) => a + t.total, 0);
+  const tarjetaCobros = cobros.filter(t => t.payment === 'Tarjeta').reduce((a,t) => a + t.total, 0);
+  const yapeCobros = cobros.filter(t => t.payment === 'Yape').reduce((a,t) => a + t.total, 0);
+  const plinCobros = cobros.filter(t => t.payment === 'Plin').reduce((a,t) => a + t.total, 0);
+  const fiados = fiadosTotales();
+
+  return `
+    <div class="page-head">
+      <div><h1>Caja</h1><p>Control de efectivo, caja fuerte, fiados y tipos de cobro.</p></div>
+      <div><button class="btn secondary" id="btnApertura">🔓 Apertura de caja</button></div>
+    </div>
+    <div class="cards">
+      <div class="stat"><div class="stat-top">Efectivo inicial</div><h2>${money(inicial)}</h2><small class="muted">Apertura del día</small></div>
+      <div class="stat"><div class="stat-top">Efectivo actual</div><h2>${money(actual)}</h2><small class="muted">Ventas del día</small></div>
+      <div class="stat"><div class="stat-top">Efectivo total</div><h2>${money(total)}</h2><small class="muted">Actual + Caja fuerte</small></div>
+      <div class="stat" style="border-left:4px solid var(--chocolate)">
+        <div class="stat-top">Caja fuerte</div><h2>${money(state.cajaFuerte)}</h2>
+        <div class="caja-fuerte-actions">
+          <button class="mini" id="btnDepositarFuerte" style="background:#dcfce7;color:#15803d">⬇️ Depositar</button>
+          <button class="mini" id="btnRetiroCajaFuerte" style="background:#fee2e2;color:#b91c1c">⬆️ Retirar</button>
+        </div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:18px">
+      <div class="panel">
+        <div class="panel-head"><h3>📝 Ventas Fiadas (Por Pagar)</h3><button class="mini" id="verFiadosDetalle" style="background:var(--chocolate);color:#fff">Ver detalle</button></div>
+        <div class="summary-box">
+          <div class="summary-row"><span>Total de ventas fiadas:</span><b>${fiados.cantidad}</b></div>
+          <div class="summary-row total"><span>Monto total fiado:</span><span>${money(fiados.monto)}</span></div>
+        </div>
+        ${fiados.cantidad ? `<div style="margin-top:14px"><small class="muted">Últimos clientes con deuda:</small><div style="margin-top:8px">${fiados.items.slice(0,3).map(t => `<div class="fiado-card" data-fiado-ticket="${t.id}"><div class="fiado-head"><span class="fiado-cliente">${t.cliente?.nombre || ''} ${t.cliente?.apellido || ''}</span><b>${money(t.total)}</b></div><div class="fiado-info">📞 ${t.cliente?.telefono || 'Sin teléfono'} · 🗓 ${t.date}</div><div class="fiado-info">Ticket #${t.id} · ${t.items.length} producto(s)</div></div>`).join('')}</div></div>` : '<div class="empty" style="padding:20px">No hay ventas fiadas pendientes.</div>'}
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>💳 Tipos de cobro (hoy)</h3></div>
+        <div class="business-row"><div class="business-line">💵 Efectivo</div><b>${money(efectivoCobros)}</b></div>
+        <div class="business-row"><div class="business-line">💳 Tarjeta</div><b>${money(tarjetaCobros)}</b></div>
+        <div class="business-row"><div class="business-line">📱 Yape</div><b>${money(yapeCobros)}</b></div>
+        <div class="business-row"><div class="business-line">📲 Plin</div><b>${money(plinCobros)}</b></div>
+        <div class="business-row" style="background:var(--crema);margin-top:8px;padding:10px;border-radius:8px">
+          <div class="business-line" style="margin:0"><b>Total del día</b><b>${money(efectivoCobros + tarjetaCobros + yapeCobros + plinCobros)}</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <div class="panel-head"><h3>💼 Movimientos del día</h3></div>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Fecha</th><th>Tipo</th><th>Monto</th><th>Descripción</th></tr></thead><tbody>
+        ${movs.length ? movs.slice().reverse().map(m => `<tr><td>${m.date}</td><td><span class="badge ${['COBRO','APERTURA'].includes(m.type) ? 'badge-green' : m.type === 'DEPOSITO_CAJA_FUERTE' ? 'badge-blue' : 'badge-red'}">${m.type}</span></td><td>${money(m.amount)}</td><td>${m.desc}</td></tr>`).join('') : `<tr><td colspan="4" class="empty">Sin movimientos hoy</td></tr>`}
+      </tbody></table></div>
+    </div>
+  `;
+}
+
+function tickets() {
+  return `<div class="page-head"><div><h1>Historial general de tickets</h1><p>Ventas completadas, por pagar y anuladas por devolución.</p></div></div>
+    <div class="toolbar"><input class="input search" id="ticketSearch" placeholder="🔎 Buscar ticket..."><select class="select" id="ticketFilter"><option value="">Todos</option><option value="BOD">Bodega</option><option value="LIB">Librería</option><option value="COMB">Combinadas</option><option value="FIADO">Fiadas (Por Pagar)</option><option value="ANULADA">Anuladas</option></select></div>
+    ${ticketTable(state.tickets, false)}`;
+}
+
+function reportes() {
+  const t = totales();
+  const top = topProductos(5);
+  const { mas, menos } = diaMasMenosVentas();
+  const dias = [];
+  const hoyD = new Date();
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(hoyD); d.setDate(d.getDate() - i);
+    const key = d.toLocaleDateString('es-PE');
+    dias.push({ fecha: key, total: state.tickets.filter(t => t.date.startsWith(key)).reduce((a,t) => a + t.total, 0) });
+  }
+  const maxDia = Math.max(...dias.map(d => d.total), 1);
+  return `
+    <div class="page-head"><div><h1>Reportes</h1><p>Análisis de ventas y productos estrella.</p></div></div>
+    <div class="cards">
+      <div class="stat"><div class="stat-top">Ventas hoy</div><h2>${money(t.sales)}</h2></div>
+      <div class="stat"><div class="stat-top">Ventas mes</div><h2>${money(0)}</h2></div>
+      <div class="stat"><div class="stat-top">Ventas año</div><h2>${money(0)}</h2></div>
+      <div class="stat"><div class="stat-top">Ganancia bruta</div><h2>${money(t.profit)}</h2></div>
+    </div>
+    <div class="panel" style="margin-top:18px"><div class="panel-head"><h3>Ventas diarias (últimos 7 días)</h3></div><div class="bar-chart">${dias.map(d => `<div class="bar-col"><b>${money(d.total)}</b><div class="bar" style="height:${Math.max(4, d.total/maxDia*175)}px"></div><small>${d.fecha}</small></div>`).join('')}</div></div>
+    <div class="grid-2" style="margin-top:18px">
+      <div class="panel"><div class="panel-head"><h3>📈 Día con más ventas</h3>${mas ? `<div class="metric-large">${money(mas.total)}</div><div>${mas.fecha}</div>` : '<div class="empty">Sin datos</div>'}</div></div>
+      <div class="panel"><div class="panel-head"><h3>📉 Día con menos ventas</h3>${menos ? `<div class="metric-large">${money(menos.total)}</div><div>${menos.fecha}</div>` : '<div class="empty">Sin datos</div>'}</div></div>
+    </div>
+    <div class="panel" style="margin-top:18px"><div class="panel-head"><h3>🏆 Top 5 productos más vendidos</h3></div><div class="table-wrap"><table class="table"><thead><tr><th>Producto</th><th>Marca</th><th>Unidad</th><th>Cantidad vendida</th></tr></thead><tbody>${top.length ? top.map(p => `<tr><td>${p.name}</td><td>${p.marca||'-'}</td><td>${unitName(p.unitId)}</td><td><b>${p.cantidadVendida}</b></td></tr>`).join('') : `<tr><td colspan="4" class="empty">Sin ventas aún</td></tr>`}</tbody></table></div></div>
+  `;
+}
+
+function empleados() {
+  const ventasPorUser = {};
+  state.tickets.forEach(t => { if (t.status === 'COMPLETADA' || t.status === 'POR PAGAR') ventasPorUser[t.user] = (ventasPorUser[t.user] || 0) + t.total; });
+  return `<div class="page-head"><div><h1>Empleados</h1><p>Gestión de usuarios y rendimiento de ventas.</p></div><button class="btn primary" data-action="employee">＋ Añadir empleado</button></div>
+    ${state.employees.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>Nombre</th><th>Usuario</th><th>Rol</th><th>Ventas totales</th></tr></thead><tbody>${state.employees.map(e => `<tr><td><b>${e.name}</b></td><td>${e.user}</td><td><span class="badge ${e.role==='SUPERADMIN'?'badge-blue':'badge-yellow'}">${e.role}</span></td><td>${money(ventasPorUser[e.user] || 0)}</td></tr>`).join('')}</tbody></table></div>` :
+    '<div class="panel"><div class="empty">No hay empleados registrados.<br>Agrega nuevos empleados con el botón superior.</div></div>'}`;
 }
 
 function ventas() {
@@ -349,16 +707,16 @@ function ventas() {
       <div class="panel">
         <div class="toolbar">
           <input class="input search" id="saleSearch" placeholder="🔎 Buscar producto...">
-          <select class="select" id="saleUnit"><option value="">Todas</option><option value="BOD">Bodega</option><option value="LIB">Librería</option></select>
+          <select class="select" id="saleUnit"><option value="">Todas</option>${state.units.map(u => `<option value="${u.id}">${u.name}</option>`).join('')}</select>
         </div>
         <div class="suelto-panel">
           <div class="field"><label>Producto suelto</label><input class="input" id="sueltoNombre" placeholder="Nombre"></div>
           <div class="field"><label>Precio</label><input class="input" type="number" step="0.01" id="sueltoPrecio" placeholder="0.00"></div>
           <div class="field"><label>Cant.</label><input class="input" type="number" min="1" id="sueltoCant" value="1"></div>
-          <div class="field"><label>Unidad</label><select class="select" id="sueltoUnit"><option value="BOD">Bodega</option><option value="LIB">Librería</option></select></div>
+          <div class="field"><label>Unidad</label><select class="select" id="sueltoUnit">${state.units.length ? state.units.map(u => `<option value="${u.id}">${u.name}</option>`).join('') : '<option value="">Sin unidades</option>'}</select></div>
           <button class="btn primary" id="agregarSuelto">➕ Agregar</button>
         </div>
-        <div class="product-picker" id="picker">${state.products.map(p => `<button class="product-card" data-add="${p.id}" ${p.stock === 0 ? 'disabled' : ''}><span class="badge ${p.unit === 'BOD' ? 'badge-blue' : 'badge-yellow'}">${p.unit}</span><b>${p.name}</b><small>${p.code} · Stock ${p.stock}</small><span class="price">${money(p.price)}</span></button>`).join('')}</div>
+        ${state.products.length ? `<div class="product-picker" id="picker">${state.products.map(p => `<button class="product-card" data-add="${p.id}" ${p.stock===0?'disabled':''}><span class="badge badge-blue">${unitName(p.unitId)}</span><b>${p.name}</b><small>Stock ${p.stock}</small><span class="price">${money(p.price)}</span></button>`).join('')}</div>` : '<div class="empty" style="padding:30px">No hay productos registrados. Ve al módulo de Productos para agregar.</div>'}
       </div>
       <div class="panel">
         <div class="panel-head"><h3>🛒 Carrito</h3><button class="mini" id="clearCart">Vaciar</button></div>
@@ -367,10 +725,10 @@ function ventas() {
           <div class="total-row"><span>Subtotal</span><b>${money(total)}</b></div>
           <div class="total-row total"><span>Total</span><span>${money(total)}</span></div>
           <small class="muted">Método de pago</small>
-          <div class="payment">${['Efectivo','Tarjeta','Yape/Plin'].map(x => `<button class="pay ${state.payment === x ? 'active' : ''}" data-pay="${x}">${x}</button>`).join('')}</div>
+          <div class="payment">${['Efectivo','Tarjeta','Yape','Plin'].map(x => `<button class="pay ${state.payment===x?'active':''}" data-pay="${x}">${x}</button>`).join('')}</div>
           <div style="display:flex;gap:8px;margin-top:12px">
-            <button class="btn primary" style="flex:1" id="checkout" ${!state.cart.length ? 'disabled' : ''}>💵 Cobrar ${money(total)}</button>
-            <button class="btn secondary" style="flex:1" id="fiarBtn" ${!state.cart.length ? 'disabled' : ''}>📝 Fiar</button>
+            <button class="btn primary" style="flex:1" id="checkout" ${!state.cart.length?'disabled':''}>💵 Cobrar ${money(total)}</button>
+            <button class="btn secondary" style="flex:1" id="fiarBtn" ${!state.cart.length?'disabled':''}>📝 Fiar</button>
           </div>
         </div>
       </div>
@@ -380,259 +738,292 @@ function ventas() {
 
 function cartHtml() {
   if (!state.cart.length) return `<div class="empty">El carrito está vacío.<br>Selecciona productos o agrega sueltos.</div>`;
-  return state.cart.map(i => `
-    <div class="cart-item">
-      <div><b>${i.nombre || i.name}</b><small class="muted" style="display:block">${i.unit === 'BOD' ? 'Bodega' : 'Librería'} · ${money(i.price)}${i.suelto ? ' (suelto)' : ''}</small></div>
-      <div class="qty">
-        <button data-dec="${i.id}">−</button>
-        <b>${i.qty}</b>
-        <button data-inc="${i.id}">＋</button>
-        <button class="mini" data-remove="${i.id}">×</button>
-      </div>
-      <b>${money(i.qty * i.price)}</b>
-    </div>
-  `).join('');
+  return state.cart.map(i => `<div class="cart-item">
+    <div><b>${i.nombre || i.name}</b><small class="muted" style="display:block">${unitName(i.unitId)} · ${money(i.price)}${i.suelto?' (suelto)':''}</small></div>
+    <div class="qty"><button data-dec="${i.id}">−</button><b>${i.qty}</b><button data-inc="${i.id}">＋</button><button class="mini" data-remove="${i.id}">×</button></div>
+    <b>${money(i.qty * i.price)}</b>
+  </div>`).join('');
 }
 
-function proveedores() {
-  const pedidos = state.pedidosProveedor.slice(0, 5);
-  return `
-    <div class="page-head"><div><h1>Proveedores</h1><p>Lista de proveedores y últimos pedidos.</p></div><button class="btn primary" data-action="proveedor">＋ Nuevo proveedor</button></div>
-    <div class="cards" style="margin-bottom:18px">${state.proveedores.map(p => `<div class="stat"><div class="stat-top">${p.empresa}<span class="stat-icon">🏢</span></div><h2>${p.nombre} ${p.apellido}</h2><p class="muted">📞 ${p.telefono}</p></div>`).join('')}</div>
-    <div class="panel"><div class="panel-head"><h3>Últimos pedidos a proveedores</h3><input class="input search" id="buscarPedido" placeholder="🔎 Buscar por empresa..." style="width:200px"></div>
-    <div class="table-wrap"><table class="table"><thead><tr><th>Pedido</th><th>Proveedor</th><th>Fecha</th><th>Total</th><th>Estado</th></tr></thead><tbody id="pedidosProveedorRows">${pedidos.length ? pedidos.map(p => { const prov = state.proveedores.find(x => x.id === p.proveedorId); return `<tr><td>#${p.id}</td><td>${prov ? prov.empresa : '-'}</td><td>${p.fecha}</td><td>${money(p.total)}</td><td><span class="badge ${p.estado === 'Recibido' ? 'badge-green' : 'badge-yellow'}">${p.estado}</span></td></tr>`; }).join('') : `<tr><td colspan="5" class="empty">Sin pedidos</td></tr>`}</tbody></table></div></div>
-  `;
-}
-
-function caja() {
-  const actual = efectivoActual();
-  const total = efectivoTotal();
-  const movs = getMovimientosDia();
-  const apertura = movs.find(m => m.type === 'APERTURA');
-  const inicial = apertura ? apertura.amount : 0;
-  const cobros = state.tickets.filter(t => t.date.startsWith(hoy()) && t.status === 'COMPLETADA');
-  const efectivoCobros = cobros.filter(t => t.payment === 'Efectivo').reduce((a,t) => a + t.total, 0);
-  const tarjetaCobros = cobros.filter(t => t.payment === 'Tarjeta').reduce((a,t) => a + t.total, 0);
-  const yapeCobros = cobros.filter(t => t.payment === 'Yape/Plin').reduce((a,t) => a + t.total, 0);
-
-  return `
-    <div class="page-head"><div><h1>Caja</h1><p>Control de efectivo, caja fuerte y tipos de cobro.</p></div>
-      <div><button class="btn secondary" id="btnApertura">🔓 Apertura de caja</button></div>
-    </div>
-    <div class="cards">
-      <div class="stat"><div class="stat-top">Efectivo inicial</div><h2>${money(inicial)}</h2><small class="muted">Apertura del día</small></div>
-      <div class="stat"><div class="stat-top">Efectivo actual</div><h2>${money(actual)}</h2><small class="muted">Ventas del día</small></div>
-      <div class="stat"><div class="stat-top">Efectivo total</div><h2>${money(total)}</h2><small class="muted">Actual + Caja fuerte</small></div>
-      <div class="stat"><div class="stat-top">Caja fuerte</div><h2>${money(state.cajaFuerte)}</h2><button class="mini" id="btnRetiroCajaFuerte">Retirar</button></div>
-    </div>
-    <div class="grid-2" style="margin-top:18px">
-      <div class="panel"><div class="panel-head"><h3>Tipos de cobro (hoy)</h3></div>
-        <div class="business-row"><div class="business-line">💵 Efectivo</div><b>${money(efectivoCobros)}</b></div>
-        <div class="business-row"><div class="business-line">💳 Tarjeta</div><b>${money(tarjetaCobros)}</b></div>
-        <div class="business-row"><div class="business-line">📱 Yape/Plin</div><b>${money(yapeCobros)}</b></div>
-      </div>
-      <div class="panel"><div class="panel-head"><h3>Movimientos del día</h3></div>
-        <div class="table-wrap"><table class="table"><thead><tr><th>Fecha</th><th>Tipo</th><th>Monto</th><th>Descripción</th></tr></thead><tbody>${movs.length ? movs.slice().reverse().map(m => `<tr><td>${m.date}</td><td><span class="badge ${['COBRO','APERTURA'].includes(m.type) ? 'badge-green' : 'badge-red'}">${m.type}</span></td><td>${money(m.amount)}</td><td>${m.desc}</td></tr>`).join('') : `<tr><td colspan="4" class="empty">Sin movimientos hoy</td></tr>`}</tbody></table></div>
-      </div>
-    </div>
-  `;
-}
-
-function tickets() {
-  return `<div class="page-head"><div><h1>Historial general de tickets</h1><p>Ventas completadas y por pagar.</p></div></div>
-    <div class="toolbar"><input class="input search" id="ticketSearch" placeholder="🔎 Buscar ticket..."><select class="select" id="ticketFilter"><option value="">Todos</option><option value="BOD">Bodega</option><option value="LIB">Librería</option><option value="COMB">Combinadas</option></select></div>
-    ${ticketTable(state.tickets, false)}`;
-}
-
-function reportes() {
-  const t = totales();
-  const top = topProductos(5);
-  const { mas, menos } = diaMasMenosVentas();
-  const dias = [];
-  const hoyDate = new Date();
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date(hoyDate);
-    d.setDate(d.getDate() - i);
-    const key = d.toLocaleDateString('es-PE');
-    const totalDia = state.tickets.filter(t => t.date.startsWith(key)).reduce((a,t) => a + t.total, 0);
-    dias.push({ fecha: key, total: totalDia });
-  }
-  const maxDia = Math.max(...dias.map(d => d.total), 1);
-
-  return `
-    <div class="page-head"><div><h1>Reportes</h1><p>Análisis de ventas y productos estrella.</p></div></div>
-    <div class="cards">
-      <div class="stat"><div class="stat-top">Ventas hoy</div><h2>${money(t.sales)}</h2></div>
-      <div class="stat"><div class="stat-top">Ventas mes</div><h2>${money(t.sales + 5240)}</h2></div>
-      <div class="stat"><div class="stat-top">Ventas año</div><h2>${money(t.sales + 68450)}</h2></div>
-      <div class="stat"><div class="stat-top">Ganancia bruta</div><h2>${money(t.profit)}</h2></div>
-    </div>
-    <div class="panel" style="margin-top:18px"><div class="panel-head"><h3>Ventas diarias (últimos 7 días)</h3></div><div class="bar-chart">${dias.map(d => `<div class="bar-col"><b>${money(d.total)}</b><div class="bar" style="height:${Math.max(4, d.total/maxDia*175)}px"></div><small>${d.fecha}</small></div>`).join('')}</div></div>
-    <div class="grid-2" style="margin-top:18px">
-      <div class="panel"><div class="panel-head"><h3>📈 Día con más ventas</h3>${mas ? `<div class="metric-large">${money(mas.total)}</div><div>${mas.fecha}</div>` : '<div class="empty">Sin datos</div>'}</div></div>
-      <div class="panel"><div class="panel-head"><h3>📉 Día con menos ventas</h3>${menos ? `<div class="metric-large">${money(menos.total)}</div><div>${menos.fecha}</div>` : '<div class="empty">Sin datos</div>'}</div></div>
-    </div>
-    <div class="panel" style="margin-top:18px"><div class="panel-head"><h3>🏆 Top 5 productos más vendidos</h3></div><div class="table-wrap"><table class="table"><thead><tr><th>Producto</th><th>Marca</th><th>Unidad</th><th>Cantidad vendida</th></tr></thead><tbody>${top.length ? top.map(p => `<tr><td>${p.name}</td><td>${p.marca || '-'}</td><td>${unitName(p.unit)}</td><td><b>${p.cantidadVendida}</b></td></tr>`).join('') : `<tr><td colspan="4" class="empty">Sin ventas aún</td></tr>`}</tbody></table></div></div>
-  `;
-}
-
-function empleados() {
-  const ventasPorUser = {};
-  state.tickets.forEach(t => {
-    if (t.status === 'COMPLETADA' || t.status === 'POR PAGAR') {
-      ventasPorUser[t.user] = (ventasPorUser[t.user] || 0) + t.total;
-    }
-  });
-  return `
-    <div class="page-head"><div><h1>Empleados</h1><p>Gestión de usuarios y rendimiento de ventas.</p></div><button class="btn primary" data-action="employee">＋ Añadir empleado</button></div>
-    <div class="table-wrap"><table class="table"><thead><tr><th>Nombre</th><th>Usuario</th><th>Rol</th><th>Estado</th><th>Ventas totales</th></tr></thead><tbody>${state.employees.map(e => `<tr><td><b>${e.name}</b></td><td>${e.user}</td><td><span class="badge ${e.role === 'SUPERADMIN' ? 'badge-blue' : 'badge-yellow'}">${e.role}</span></td><td><span class="badge badge-green">ACTIVO</span></td><td>${money(ventasPorUser[e.user] || 0)}</td></tr>`).join('')}</tbody></table></div>
-  `;
-}
-
-// ============================================================
-// MODALES (funciones principales ya definidas)
-// ============================================================
 function modalProduct(p = null) {
   const isEdit = !!p;
-  const catOptions = state.cats.filter(c => c.unit === (p?.unit || 'BOD'));
+  if (!state.units.length) return toast('Primero crea al menos una Unidad de negocio', 'error');
+  if (!state.cats.length) return toast('Primero crea al menos una Categoría', 'error');
+  const unitInicial = p?.unitId || state.units[0].id;
+  const catOptions = state.cats.filter(c => c.unitId === unitInicial);
   $('#modal').innerHTML = `
-    <div class="modal-head"><h2>${isEdit ? 'Editar producto' : 'Nuevo producto'}</h2><button class="close" id="close">×</button></div>
+    <div class="modal-head"><h2>${isEdit?'Editar producto':'Nuevo producto'}</h2><button class="close" id="close">×</button></div>
     <form id="productForm">
       <div class="form-grid">
-        <div class="field full"><label>Nombre</label><input class="input" name="name" required value="${p?.name || ''}"></div>
-        <div class="field"><label>Unidad</label><select class="select" name="unit" id="mUnit">${state.units.map(u => `<option value="${u.code}" ${(p?.unit || 'BOD') === u.code ? 'selected' : ''}>${u.code} — ${u.name}</option>`).join('')}</select></div>
-        <div class="field"><label>Categoría</label><select class="select" name="cat" id="mCat">${catOptions.map(c => `<option value="${c.code}" ${p?.cat === c.code ? 'selected' : ''}>${c.code} — ${c.name}</option>`).join('')}</select></div>
-        <div class="field"><label>Marca</label><input class="input" name="marca" value="${p?.marca || ''}"></div>
-        <div class="field"><label>Precio compra</label><input class="input" type="number" step=".01" min="0" name="buy" required value="${p?.buy ?? ''}"></div>
-        <div class="field"><label>Precio venta</label><input class="input" type="number" step=".01" min="0" name="price" required value="${p?.price ?? ''}"></div>
-        <div class="field"><label>Stock</label><input class="input" type="number" min="0" name="stock" required value="${p?.stock ?? 0}"></div>
-        <div class="field"><label>Stock mínimo</label><input class="input" type="number" min="0" name="stockMinimo" required value="${p?.stockMinimo ?? 5}"></div>
-        <div class="field full"><label>Fecha de vencimiento</label><input class="input" type="date" name="fechaVencimiento" value="${p?.fechaVencimiento || ''}"></div>
+        <div class="field full"><label>Nombre</label><input class="input" name="name" required value="${p?.name||''}"></div>
+        <div class="field"><label>Unidad de negocio</label><select class="select" name="unitId" id="mUnit">${state.units.map(u => `<option value="${u.id}" ${unitInicial===u.id?'selected':''}>${u.name}</option>`).join('')}</select></div>
+        <div class="field"><label>Categoría</label><select class="select" name="catId" id="mCat">${catOptions.map(c => `<option value="${c.id}" ${p?.catId===c.id?'selected':''}>${c.name}</option>`).join('')}</select></div>
+        <div class="field"><label>Marca</label><input class="input" name="marca" value="${p?.marca||''}"></div>
+        <div class="field"><label>Proveedor</label><select class="select" name="proveedorId"><option value="">— Sin asignar —</option>${state.proveedores.map(pr => `<option value="${pr.id}" ${p?.proveedorId===pr.id?'selected':''}>${pr.empresa}</option>`).join('')}</select></div>
+        <div class="field"><label>Precio compra</label><input class="input" type="number" step=".01" min="0" name="buy" required value="${p?.buy??''}"></div>
+        <div class="field"><label>Precio venta</label><input class="input" type="number" step=".01" min="0" name="price" required value="${p?.price??''}"></div>
+        <div class="field"><label>Stock</label><input class="input" type="number" min="0" name="stock" required value="${p?.stock??0}"></div>
+        <div class="field"><label>Stock mínimo</label><input class="input" type="number" min="0" name="stockMinimo" required value="${p?.stockMinimo??5}"></div>
+        <div class="field full"><label>Fecha de vencimiento</label><input class="input" type="date" name="fechaVencimiento" value="${p?.fechaVencimiento||''}"></div>
       </div>
-      <div class="modal-actions"><button type="button" class="btn secondary" id="close2">Cancelar</button><button class="btn primary">${isEdit ? 'Actualizar' : 'Guardar'}</button></div>
+      <div class="modal-actions"><button type="button" class="btn secondary" id="close2">Cancelar</button><button class="btn primary">${isEdit?'Actualizar':'Guardar'}</button></div>
     </form>
   `;
   openModal();
-  $('#close').onclick = closeModal;
-  $('#close2').onclick = closeModal;
+  $('#close').onclick = closeModal; $('#close2').onclick = closeModal;
   $('#mUnit').onchange = e => {
-    const unit = e.target.value;
-    $('#mCat').innerHTML = state.cats.filter(c => c.unit === unit).map(c => `<option value="${c.code}">${c.code} — ${c.name}</option>`).join('');
+    const uid = +e.target.value;
+    $('#mCat').innerHTML = state.cats.filter(c => c.unitId === uid).map(c => `<option value="${c.id}">${c.name}</option>`).join('');
   };
   $('#productForm').onsubmit = e => {
     e.preventDefault();
-    const f = new FormData(e.target);
-    const d = Object.fromEntries(f);
+    const d = Object.fromEntries(new FormData(e.target));
+    const proveedorId = d.proveedorId ? +d.proveedorId : null;
     if (isEdit) {
-      Object.assign(p, { ...d, buy: +d.buy, price: +d.price, stock: +d.stock, stockMinimo: +d.stockMinimo });
-      toast('Producto actualizado');
-    } else {
-      const unit = d.unit, cat = d.cat;
-      const num = String(state.products.filter(x => x.unit === unit && x.cat === cat).length + 1).padStart(4, '0');
-      state.products.push({
-        id: Date.now(),
-        code: `${unit}-${cat.split('-')[1]}-${num}`,
-        name: d.name,
-        cat, unit,
+      Object.assign(p, {
+        name: d.name, unitId: +d.unitId, catId: +d.catId, marca: d.marca,
         buy: +d.buy, price: +d.price, stock: +d.stock, stockMinimo: +d.stockMinimo,
-        fechaVencimiento: d.fechaVencimiento || '',
-        marca: d.marca || ''
+        fechaVencimiento: d.fechaVencimiento || '', proveedorId
       });
-      toast('Producto registrado');
+      toast('Producto editado correctamente');
+    } else {
+      state.products.push({
+        id: Date.now(), name: d.name,
+        unitId: +d.unitId, catId: +d.catId, marca: d.marca || '',
+        buy: +d.buy, price: +d.price, stock: +d.stock, stockMinimo: +d.stockMinimo,
+        fechaVencimiento: d.fechaVencimiento || '', proveedorId
+      });
+      toast('Producto agregado correctamente');
     }
     closeModal(); render();
   };
 }
 
-function modalCategory() {
+/* NUEVO MODAL: Agregar stock con cantidad personalizada */
+function modalAgregarStock(productId) {
+  const p = state.products.find(x => x.id === productId);
+  if (!p) return;
   $('#modal').innerHTML = `
-    <div class="modal-head"><h2>Nueva categoría</h2><button class="close" id="close">×</button></div>
-    <form id="catForm"><div class="form-grid"><div class="field"><label>Código</label><input class="input" name="code" placeholder="BOD-BEB" required></div><div class="field"><label>Nombre</label><input class="input" name="name" placeholder="Bebidas" required></div><div class="field full"><label>Unidad</label><select class="select" name="unit">${state.units.map(u => `<option value="${u.code}">${u.code} — ${u.name}</option>`).join('')}</select></div></div><div class="modal-actions"><button type="button" class="btn secondary" id="close2">Cancelar</button><button class="btn primary">Guardar</button></div></form>
+    <div class="modal-head"><h2>📦 Agregar stock</h2><button class="close" id="close">×</button></div>
+    <div style="background:var(--crema);padding:14px;border-radius:10px;margin-bottom:16px">
+      <div style="font-weight:700;color:var(--chocolate);margin-bottom:4px">${p.name}</div>
+      <div style="font-size:12px;color:var(--texto-claro)">Marca: ${p.marca || '-'} · Categoría: ${catName(p.catId)}</div>
+      <div style="display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--borde)">
+        <span>Stock actual:</span><b>${p.stock}</b>
+      </div>
+      <div style="display:flex;justify-content:space-between">
+        <span>Stock mínimo:</span><b>${p.stockMinimo}</b>
+      </div>
+    </div>
+    <form id="stockForm">
+      <div class="field">
+        <label>¿Cuántas unidades deseas agregar? *</label>
+        <input class="input" type="number" min="1" step="1" name="cantidad" value="1" required autofocus
+          style="font-size:16px;text-align:center;font-weight:700">
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label>Motivo (opcional)</label>
+        <input class="input" name="motivo" placeholder="Ej: Compra a proveedor, ajuste de inventario...">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn secondary" id="close2">Cancelar</button>
+        <button class="btn primary" type="submit">＋ Agregar stock</button>
+      </div>
+    </form>
+  `;
+  openModal();
+  $('#close').onclick = closeModal; $('#close2').onclick = closeModal;
+  $('#stockForm').onsubmit = e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const cantidad = parseInt(fd.get('cantidad'), 10);
+    if (!cantidad || cantidad <= 0) return toast('Ingresa una cantidad válida', 'error');
+    p.stock += cantidad;
+    toast(`Se agregaron ${cantidad} unidades a "${p.name}"`);
+    closeModal(); render();
+  };
+  setTimeout(() => { const inp = document.querySelector('#stockForm input[name="cantidad"]'); inp?.focus(); inp?.select(); }, 100);
+}
+
+function modalCategory(c = null) {
+  if (!state.units.length) return toast('Primero crea al menos una Unidad de negocio', 'error');
+  const isEdit = !!c;
+  const unitSel = c?.unitId || state.units[0].id;
+  $('#modal').innerHTML = `
+    <div class="modal-head"><h2>${isEdit ? 'Editar categoría' : 'Nueva categoría'}</h2><button class="close" id="close">×</button></div>
+    <form id="catForm">
+      <div class="form-grid">
+        <div class="field full"><label>Nombre de la categoría</label><input class="input" name="name" placeholder="Ej: Bebidas" required value="${c?.name||''}"></div>
+        <div class="field full"><label>Unidad de negocio</label><select class="select" name="unitId">${state.units.map(u => `<option value="${u.id}" ${unitSel===u.id?'selected':''}>${u.name}</option>`).join('')}</select></div>
+      </div>
+      <div class="modal-actions"><button type="button" class="btn secondary" id="close2">Cancelar</button><button class="btn primary">${isEdit ? 'Actualizar' : 'Guardar'}</button></div>
+    </form>
   `;
   openModal(); $('#close').onclick = closeModal; $('#close2').onclick = closeModal;
   $('#catForm').onsubmit = e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.target));
-    if (state.cats.some(c => c.code === d.code)) return toast('Código ya existe', 'error');
-    state.cats.push({ id: Date.now(), ...d });
-    closeModal(); render(); toast('Categoría creada');
+    if (isEdit) {
+      Object.assign(c, { name: d.name, unitId: +d.unitId });
+      toast('Categoría editada correctamente');
+    } else {
+      if (state.cats.some(cat => cat.name.toLowerCase() === d.name.toLowerCase() && cat.unitId === +d.unitId)) return toast('Ya existe una categoría con ese nombre en esa unidad', 'error');
+      state.cats.push({ id: Date.now(), name: d.name, unitId: +d.unitId });
+      toast('Categoría agregada correctamente');
+    }
+    closeModal(); render();
   };
 }
 
-function modalUnit() {
+function modalUnit(u = null) {
+  const isEdit = !!u;
   $('#modal').innerHTML = `
-    <div class="modal-head"><h2>Nueva unidad</h2><button class="close" id="close">×</button></div>
-    <form id="unitForm"><div class="form-grid"><div class="field"><label>Código</label><input class="input" name="code" placeholder="BOD" required></div><div class="field"><label>Nombre</label><input class="input" name="name" placeholder="Bodega" required></div><div class="field full"><label>Descripción</label><input class="input" name="desc" placeholder="Descripción"></div></div><div class="modal-actions"><button type="button" class="btn secondary" id="close2">Cancelar</button><button class="btn primary">Guardar</button></div></form>
+    <div class="modal-head"><h2>${isEdit?'Editar unidad':'Nueva unidad de negocio'}</h2><button class="close" id="close">×</button></div>
+    <form id="unitForm">
+      <div class="form-grid">
+        <div class="field full"><label>Nombre</label><input class="input" name="name" placeholder="Ej: Bodega, Librería" required value="${u?.name||''}"></div>
+        <div class="field full"><label>Descripción</label><input class="input" name="desc" placeholder="Breve descripción" value="${u?.desc||''}"></div>
+      </div>
+      <div class="modal-actions"><button type="button" class="btn secondary" id="close2">Cancelar</button><button class="btn primary">${isEdit?'Actualizar':'Guardar'}</button></div>
+    </form>
   `;
   openModal(); $('#close').onclick = closeModal; $('#close2').onclick = closeModal;
   $('#unitForm').onsubmit = e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.target));
-    if (state.units.some(u => u.code === d.code)) return toast('Código ya existe', 'error');
-    state.units.push({ id: Date.now(), ...d, active: true });
-    closeModal(); render(); toast('Unidad creada');
+    if (isEdit) {
+      Object.assign(u, { name: d.name, desc: d.desc });
+      toast('Unidad editada correctamente');
+    } else {
+      if (state.units.some(x => x.name.toLowerCase() === d.name.toLowerCase())) return toast('Ya existe una unidad con ese nombre', 'error');
+      state.units.push({ id: Date.now(), name: d.name, desc: d.desc || '' });
+      toast('Unidad agregada correctamente');
+    }
+    closeModal(); render();
   };
 }
 
-function modalEmployee() {
+function modalProveedor(p = null) {
+  const isEdit = !!p;
+  const selectedCats = p?.catIds || [];
   $('#modal').innerHTML = `
-    <div class="modal-head"><h2>Añadir empleado</h2><button class="close" id="close">×</button></div>
-    <form id="empForm"><div class="form-grid"><div class="field full"><label>Nombre</label><input class="input" name="name" required></div><div class="field"><label>Usuario</label><input class="input" name="user" required></div><div class="field"><label>Contraseña</label><input class="input" type="password" name="pass" required></div><div class="field full"><label>Rol</label><select class="select" name="role"><option>EMPLEADO</option><option>SUPERADMIN</option></select></div></div><div class="modal-actions"><button type="button" class="btn secondary" id="close2">Cancelar</button><button class="btn primary">Crear</button></div></form>
-  `;
-  openModal(); $('#close').onclick = closeModal; $('#close2').onclick = closeModal;
-  $('#empForm').onsubmit = e => {
-    e.preventDefault();
-    const d = Object.fromEntries(new FormData(e.target));
-    state.employees.push({ name: d.name, user: d.user, role: d.role, active: true });
-    state.users.push({ username: d.user, password: d.pass, role: d.role });
-    closeModal(); render(); toast('Empleado creado');
-  };
-}
-
-function modalProveedor() {
-  $('#modal').innerHTML = `
-    <div class="modal-head"><h2>Nuevo proveedor</h2><button class="close" id="close">×</button></div>
-    <form id="provForm"><div class="form-grid"><div class="field"><label>Nombre</label><input class="input" name="nombre" required></div><div class="field"><label>Apellido</label><input class="input" name="apellido" required></div><div class="field full"><label>Empresa</label><input class="input" name="empresa" required></div><div class="field full"><label>Teléfono</label><input class="input" name="telefono" required></div></div><div class="modal-actions"><button type="button" class="btn secondary" id="close2">Cancelar</button><button class="btn primary">Guardar</button></div></form>
+    <div class="modal-head"><h2>${isEdit?'Editar proveedor':'Nuevo proveedor'}</h2><button class="close" id="close">×</button></div>
+    <form id="provForm">
+      <div class="form-grid">
+        <div class="field"><label>Nombre</label><input class="input" name="nombre" required value="${p?.nombre||''}"></div>
+        <div class="field"><label>Apellido</label><input class="input" name="apellido" required value="${p?.apellido||''}"></div>
+        <div class="field full"><label>Empresa</label><input class="input" name="empresa" required value="${p?.empresa||''}"></div>
+        <div class="field"><label>Teléfono</label><input class="input" name="telefono" required value="${p?.telefono||''}"></div>
+        <div class="field"><label>Email</label><input class="input" name="email" type="email" value="${p?.email||''}"></div>
+        <div class="field full"><label>Dirección</label><input class="input" name="direccion" value="${p?.direccion||''}"></div>
+        <div class="field full">
+          <label>Categorías que provee (puede elegir varias)</label>
+          ${state.cats.length ? `
+            <div class="cats-picker">
+              ${state.cats.map(c => `
+                <label>
+                  <input type="checkbox" name="catIds" value="${c.id}" ${selectedCats.includes(c.id)?'checked':''}>
+                  <span>${c.name}</span>
+                  <small>${unitName(c.unitId)}</small>
+                </label>
+              `).join('')}
+            </div>
+          ` : `<div style="background:var(--crema);padding:12px;border-radius:10px;font-size:12px;color:var(--texto-claro)">
+            No hay categorías creadas aún. Puedes crear el proveedor y luego asignarle categorías cuando las tengas.
+          </div>`}
+        </div>
+      </div>
+      <div class="modal-actions"><button type="button" class="btn secondary" id="close2">Cancelar</button><button class="btn primary">${isEdit?'Actualizar':'Guardar'}</button></div>
+    </form>
   `;
   openModal(); $('#close').onclick = closeModal; $('#close2').onclick = closeModal;
   $('#provForm').onsubmit = e => {
     e.preventDefault();
-    const d = Object.fromEntries(new FormData(e.target));
-    state.proveedores.push({ id: Date.now(), ...d });
-    closeModal(); render(); toast('Proveedor agregado');
+    const fd = new FormData(e.target);
+    const d = Object.fromEntries(fd);
+    const catIds = fd.getAll('catIds').map(v => +v);
+    if (isEdit) {
+      Object.assign(p, { ...d, catIds });
+      toast('Proveedor editado correctamente');
+    } else {
+      state.proveedores.push({ id: Date.now(), ...d, catIds });
+      toast('Proveedor agregado correctamente');
+    }
+    closeModal(); render();
   };
 }
 
+function modalEmployee() {
+  $('#modal').innerHTML = `<div class="modal-head"><h2>Añadir empleado</h2><button class="close" id="close">×</button></div>
+    <form id="empForm"><div class="form-grid"><div class="field full"><label>Nombre</label><input class="input" name="name" required></div><div class="field"><label>Usuario</label><input class="input" name="user" required></div><div class="field"><label>Contraseña</label><input class="input" type="password" name="pass" required></div><div class="field full"><label>Rol</label><select class="select" name="role"><option>EMPLEADO</option><option>SUPERADMIN</option></select></div></div><div class="modal-actions"><button type="button" class="btn secondary" id="close2">Cancelar</button><button class="btn primary">Crear</button></div></form>`;
+  openModal(); $('#close').onclick = closeModal; $('#close2').onclick = closeModal;
+  $('#empForm').onsubmit = e => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); if (state.users.some(u => u.username === d.user)) return toast('Usuario ya existe','error'); state.employees.push({ name: d.name, user: d.user, role: d.role }); state.users.push({ username: d.user, password: d.pass, role: d.role }); closeModal(); render(); toast('Empleado agregado correctamente'); };
+}
+
 function modalAperturaCaja() {
-  $('#modal').innerHTML = `
-    <div class="modal-head"><h2>Apertura de caja</h2><button class="close" id="close">×</button></div>
-    <form id="aperturaForm"><div class="field"><label>Monto inicial (S/)</label><input class="input" type="number" step="0.01" name="monto" required></div><div class="modal-actions"><button type="button" class="btn secondary" id="close2">Cancelar</button><button class="btn primary">Registrar</button></div></form>
-  `;
+  $('#modal').innerHTML = `<div class="modal-head"><h2>Apertura de caja</h2><button class="close" id="close">×</button></div>
+    <form id="aperturaForm"><div class="field"><label>Monto inicial (S/)</label><input class="input" type="number" step="0.01" name="monto" required></div><div class="modal-actions"><button type="button" class="btn secondary" id="close2">Cancelar</button><button class="btn primary">Registrar</button></div></form>`;
   openModal(); $('#close').onclick = closeModal; $('#close2').onclick = closeModal;
   $('#aperturaForm').onsubmit = e => {
     e.preventDefault();
     const monto = +new FormData(e.target).get('monto');
     const hoyStr = hoy();
-    state.movements = state.movements.filter(m => !(m.type === 'APERTURA' && m.date.startsWith(hoyStr)));
-    state.movements.push({ type: 'APERTURA', amount: monto, desc: `Apertura de caja ${hoyStr}`, date: now() });
-    closeModal(); render(); toast('Apertura registrada');
+    state.movements = state.movements.filter(m => !(m.type==='APERTURA' && m.date.startsWith(hoyStr)));
+    state.movements.push({ type:'APERTURA', amount:monto, desc:`Apertura de caja ${hoyStr}`, date: now() });
+    closeModal(); render(); toast('Apertura de caja registrada correctamente');
+  };
+}
+
+function modalDepositarFuerte() {
+  const actual = efectivoActual();
+  $('#modal').innerHTML = `
+    <div class="modal-head"><h2>Depositar a Caja Fuerte</h2><button class="close" id="close">×</button></div>
+    <div style="background:var(--crema);padding:12px;border-radius:10px;margin-bottom:14px;font-size:13px">
+      <div style="display:flex;justify-content:space-between"><span>Efectivo actual en caja:</span><b>${money(actual)}</b></div>
+      <div style="display:flex;justify-content:space-between;margin-top:4px"><span>Caja fuerte actual:</span><b>${money(state.cajaFuerte)}</b></div>
+    </div>
+    <form id="depositoForm">
+      <div class="field"><label>Monto a depositar (S/)</label><input class="input" type="number" step="0.01" min="0.01" max="${actual}" name="monto" required></div>
+      <div class="field" style="margin-top:12px"><label>Descripción</label><input class="input" name="desc" placeholder="Motivo del depósito" required></div>
+      <div class="modal-actions"><button type="button" class="btn secondary" id="close2">Cancelar</button><button class="btn primary">Depositar</button></div>
+    </form>
+  `;
+  openModal(); $('#close').onclick = closeModal; $('#close2').onclick = closeModal;
+  $('#depositoForm').onsubmit = e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target));
+    const monto = +d.monto;
+    if (monto <= 0) return toast('Monto inválido', 'error');
+    if (monto > actual) return toast('No hay suficiente efectivo en caja', 'error');
+    state.cajaFuerte += monto;
+    state.movements.push({ type:'DEPOSITO_CAJA_FUERTE', amount:monto, desc:`Depósito a caja fuerte: ${d.desc}`, date: now() });
+    closeModal(); render(); toast('Depósito a caja fuerte registrado correctamente');
   };
 }
 
 function modalRetiroCajaFuerte() {
   $('#modal').innerHTML = `
-    <div class="modal-head"><h2>Retiro de caja fuerte</h2><button class="close" id="close">×</button></div>
-    <form id="retiroFuerteForm"><div class="field"><label>Monto a retirar (S/)</label><input class="input" type="number" step="0.01" name="monto" required></div><div class="field"><label>Descripción</label><input class="input" name="desc" required placeholder="Motivo del retiro"></div><div class="modal-actions"><button type="button" class="btn secondary" id="close2">Cancelar</button><button class="btn primary">Retirar</button></div></form>
+    <div class="modal-head"><h2>Retirar de Caja Fuerte</h2><button class="close" id="close">×</button></div>
+    <div style="background:var(--crema);padding:12px;border-radius:10px;margin-bottom:14px;font-size:13px">
+      <div style="display:flex;justify-content:space-between"><span>Caja fuerte disponible:</span><b>${money(state.cajaFuerte)}</b></div>
+      <small class="muted">⚠️ El dinero retirado sale del sistema (no afecta al efectivo de caja).</small>
+    </div>
+    <form id="retiroFuerteForm">
+      <div class="field"><label>Monto a retirar (S/)</label><input class="input" type="number" step="0.01" min="0.01" max="${state.cajaFuerte}" name="monto" required></div>
+      <div class="field" style="margin-top:12px"><label>Descripción / Motivo</label><input class="input" name="desc" placeholder="Ej: Inversión en otro negocio" required></div>
+      <div class="modal-actions"><button type="button" class="btn secondary" id="close2">Cancelar</button><button class="btn primary">Retirar</button></div>
+    </form>
   `;
   openModal(); $('#close').onclick = closeModal; $('#close2').onclick = closeModal;
   $('#retiroFuerteForm').onsubmit = e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.target));
     const monto = +d.monto;
+    if (monto <= 0) return toast('Monto inválido', 'error');
     if (monto > state.cajaFuerte) return toast('No hay suficiente en caja fuerte', 'error');
     state.cajaFuerte -= monto;
-    state.movements.push({ type: 'RETIRO_CAJA_FUERTE', amount: monto, desc: d.desc || 'Retiro de caja fuerte', date: now() });
-    closeModal(); render(); toast('Retiro registrado');
+    state.movements.push({ type:'RETIRO_CAJA_FUERTE', amount:monto, desc:`Retiro de caja fuerte: ${d.desc}`, date: now() });
+    closeModal(); render(); toast('Retiro de caja fuerte registrado correctamente');
   };
 }
 
@@ -641,26 +1032,390 @@ function modalFiarVenta() {
   if (!state.cart.length) return;
   $('#modal').innerHTML = `
     <div class="modal-head"><h2>Fiar venta</h2><button class="close" id="close">×</button></div>
-    <div class="fiado-modal">
-      <p>Total a fiado: <b>${money(total)}</b></p>
-      <div class="field"><label>Nombre del cliente</label><input class="input" id="fiadoNombre" placeholder="Nombre"></div>
-      <div class="field"><label>Apellido del cliente</label><input class="input" id="fiadoApellido" placeholder="Apellido"></div>
-      <div class="field"><label>Teléfono</label><input class="input" id="fiadoTelefono" placeholder="Teléfono"></div>
-      <div class="modal-actions">
-        <button class="btn secondary" id="close2">Cancelar</button>
-        <button class="btn primary" id="confirmarFiar">Registrar deuda</button>
-      </div>
+    <p style="font-size:14px">Total a fiado: <b style="color:var(--chocolate)">${money(total)}</b></p>
+    <div class="form-grid">
+      <div class="field"><label>Nombre del cliente</label><input class="input" id="fiadoNombre" placeholder="Nombre" required></div>
+      <div class="field"><label>Apellido del cliente</label><input class="input" id="fiadoApellido" placeholder="Apellido" required></div>
+      <div class="field full"><label>Teléfono de contacto</label><input class="input" id="fiadoTelefono" placeholder="Teléfono"></div>
+      <div class="field full"><label>Observaciones (opcional)</label><input class="input" id="fiadoObs" placeholder="Ej: Pagará el viernes"></div>
     </div>
+    <div class="modal-actions"><button class="btn secondary" id="close2">Cancelar</button><button class="btn primary" id="confirmarFiar">📝 Registrar deuda</button></div>
   `;
   openModal(); $('#close').onclick = closeModal; $('#close2').onclick = closeModal;
   $('#confirmarFiar').onclick = () => {
     const nombre = $('#fiadoNombre').value.trim();
     const apellido = $('#fiadoApellido').value.trim();
     const telefono = $('#fiadoTelefono').value.trim();
+    const observaciones = $('#fiadoObs').value.trim();
     if (!nombre || !apellido) return toast('Nombre y apellido requeridos', 'error');
-    registrarVenta(true, { nombre, apellido, telefono });
+    registrarVenta(true, { nombre, apellido, telefono, observaciones });
     closeModal();
   };
+}
+
+function modalVerFiados() {
+  const fiados = fiadosTotales();
+  $('#modal').innerHTML = `
+    <div class="modal-head"><h2>📝 Ventas Fiadas (Por Pagar)</h2><button class="close" id="close">×</button></div>
+    <div style="background:var(--crema);padding:14px;border-radius:10px;margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;font-size:14px"><span>Total de ventas fiadas:</span><b>${fiados.cantidad}</b></div>
+      <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin-top:6px;padding-top:6px;border-top:2px solid var(--chocolate)"><span>Monto total:</span><span>${money(fiados.monto)}</span></div>
+    </div>
+    <div style="max-height:400px;overflow-y:auto">
+      ${fiados.items.length ? fiados.items.map(t => `
+        <div class="fiado-card" data-ver-ticket-fiado="${t.id}">
+          <div class="fiado-head">
+            <span class="fiado-cliente">Ticket #${t.id} — ${t.cliente?.nombre || ''} ${t.cliente?.apellido || ''}</span>
+            <b style="color:var(--chocolate)">${money(t.total)}</b>
+          </div>
+          <div class="fiado-info">📞 ${t.cliente?.telefono || 'Sin teléfono'} · 🗓 ${t.date}</div>
+          ${t.cliente?.observaciones ? `<div class="fiado-info">📝 ${t.cliente.observaciones}</div>` : ''}
+          <div class="fiado-info">🛒 ${t.items.length} producto(s) · Vendedor: ${t.user}</div>
+        </div>
+      `).join('') : '<div class="empty">No hay ventas fiadas pendientes</div>'}
+    </div>
+    <div class="modal-actions"><button class="btn secondary" id="close2">Cerrar</button></div>
+  `;
+  openModal(); $('#close').onclick = closeModal; $('#close2').onclick = closeModal;
+  $$('[data-ver-ticket-fiado]').forEach(el => el.onclick = () => { closeModal(); setTimeout(() => showTicket(+el.dataset.verTicketFiado), 100); });
+}
+
+function modalDevolucion(ticketId) {
+  const t = state.tickets.find(x => x.id === ticketId);
+  if (!t) return;
+  const itemsDisponibles = t.items.map((it, idx) => ({ ...it, idx })).filter(it => !it.devuelto && it.qty > 0);
+  if (!itemsDisponibles.length) return toast('Este ticket no tiene productos disponibles para devolver', 'error');
+  const seleccion = {};
+  const getPrecio = it => {
+    if (it.precio != null) return it.precio;
+    const p = state.products.find(x => x.id === it.pid);
+    return p ? p.price : 0;
+  };
+  const renderItems = () => itemsDisponibles.map(it => {
+    const precio = getPrecio(it);
+    const cant = seleccion[it.idx] || 0;
+    return `
+      <div class="devolucion-item">
+        <div style="flex:1;min-width:0">
+          <b style="font-size:13px">${it.nombre}</b>
+          <small class="muted" style="display:block">${unitName(it.unitId)} · Precio unit.: ${money(precio)} · Cant. vendida: ${it.qty}</small>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <input type="number" min="0" max="${it.qty}" value="${cant}" data-devolver-qty="${it.idx}" style="width:65px;padding:6px;border:1px solid var(--borde);border-radius:6px;text-align:center;font-size:13px">
+          <b style="min-width:75px;text-align:right;color:var(--chocolate)">${money(cant * precio)}</b>
+        </div>
+      </div>
+    `;
+  }).join('');
+  const calcTotalDev = () => itemsDisponibles.reduce((a, it) => a + (seleccion[it.idx] || 0) * getPrecio(it), 0);
+
+  $('#modal').innerHTML = `
+    <div class="modal-head"><h2>↩️ Devolución — Ticket #${t.id}</h2><button class="close" id="close">×</button></div>
+    <div style="background:var(--crema);padding:14px;border-radius:10px;margin-bottom:16px;font-size:12px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>Fecha de venta:</span><b>${t.date}</b></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>Vendedor:</span><b>${t.user}</b></div>
+      ${t.cliente ? `<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>Cliente:</span><b>${t.cliente.nombre} ${t.cliente.apellido}</b></div>` : ''}
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>Método de pago:</span><b>${t.payment}</b></div>
+      <div style="display:flex;justify-content:space-between"><span>Total actual del ticket:</span><b>${money(t.total)}</b></div>
+    </div>
+    <div class="field"><label>Selecciona la cantidad a devolver por producto</label>
+      <div style="border:1px solid var(--borde);border-radius:10px;padding:6px 10px;background:#fafafa">${renderItems()}</div>
+    </div>
+    <div class="form-grid" style="margin-top:16px">
+      <div class="field full"><label>Motivo de la devolución *</label>
+        <select class="select" id="motivoDevolucion" required>
+          <option value="">— Selecciona un motivo —</option>
+          <option value="Producto vencido">Producto vencido</option>
+          <option value="Producto dañado">Producto dañado</option>
+          <option value="Cliente cambió de opinión">Cliente cambió de opinión</option>
+          <option value="Error en la venta">Error en la venta</option>
+          <option value="Producto incorrecto">Producto incorrecto</option>
+          <option value="Otro">Otro (especificar abajo)</option>
+        </select>
+      </div>
+      <div class="field full"><label>Detalle u observaciones adicionales</label><input class="input" id="motivoDetalle" placeholder="Ej: Fecha de vencimiento 15/09/2026"></div>
+      <div class="field full"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;font-size:13px;color:var(--texto);font-weight:500"><input type="checkbox" id="restaurarStock" style="width:16px;height:16px"> Restaurar productos al inventario (solo si están en buen estado para volver a venderse)</label></div>
+    </div>
+    <div class="summary-box">
+      <div class="summary-row"><span>Subtotal a devolver:</span><b id="subtotalDevolucion">${money(0)}</b></div>
+      <div class="summary-row"><span>Tipo de reembolso:</span><b>${t.payment === 'Efectivo' ? '💵 Efectivo (afecta caja)' : '📱 ' + t.payment}</b></div>
+      <div class="summary-row total"><span>Monto a devolver:</span><span id="totalDevolucion">${money(0)}</span></div>
+    </div>
+    <div class="modal-actions"><button class="btn secondary" id="close2">Cancelar</button><button class="btn primary" id="confirmarDevolucion" style="background:#a16207">↩️ Confirmar devolución</button></div>
+  `;
+  openModal(); $('#close').onclick = closeModal; $('#close2').onclick = closeModal;
+  const actualizar = () => {
+    const total = calcTotalDev();
+    $('#subtotalDevolucion').textContent = money(total);
+    $('#totalDevolucion').textContent = money(total);
+  };
+  $$('[data-devolver-qty]').forEach(inp => {
+    inp.oninput = () => {
+      const max = +inp.max; let v = parseInt(inp.value) || 0;
+      if (v < 0) v = 0; if (v > max) v = max;
+      seleccion[+inp.dataset.devolverQty] = v; actualizar();
+    };
+    inp.onblur = () => { inp.value = Math.min(+inp.max, Math.max(0, parseInt(inp.value) || 0)); actualizar(); };
+  });
+  $('#confirmarDevolucion').onclick = () => {
+    const motivo = $('#motivoDevolucion').value;
+    const detalle = $('#motivoDetalle').value.trim();
+    const restaurar = $('#restaurarStock').checked;
+    if (!motivo) return toast('Selecciona un motivo', 'error');
+    const devoluciones = Object.entries(seleccion).filter(([_, q]) => q > 0);
+    if (!devoluciones.length) return toast('Selecciona al menos un producto a devolver', 'error');
+    if (!t.devoluciones) t.devoluciones = [];
+    let montoTotal = 0;
+    const motivoFinal = detalle ? `${motivo} — ${detalle}` : motivo;
+    devoluciones.forEach(([idxStr, cant]) => {
+      const idx = +idxStr;
+      const it = t.items[idx];
+      if (!it) return;
+      const precio = getPrecio(it);
+      const monto = cant * precio;
+      montoTotal += monto;
+      if (it.qtyOriginal == null) it.qtyOriginal = it.qty;
+      it.qty -= cant;
+      if (it.qty <= 0) it.devuelto = true;
+      const p = state.products.find(x => x.id === it.pid);
+      if (restaurar && !it.suelto && p) p.stock += cant;
+      t.devoluciones.push({
+        itemIdx: idx, pid: it.pid, nombre: it.nombre, cantidad: cant, precio, monto,
+        motivo: motivoFinal, fecha: now(), usuario: state.currentUser?.username || 'admin',
+        restauroStock: restaurar && !it.suelto
+      });
+    });
+    recalcularTicket(t);
+    if (t.payment === 'Efectivo' && montoTotal > 0) {
+      state.movements.push({ type: 'REEMBOLSO', amount: montoTotal, desc: `Devolución Ticket #${t.id} — ${motivo}`, date: now() });
+    }
+    toast(`Devolución registrada correctamente: ${money(montoTotal)}`);
+    closeModal(); render();
+  };
+  actualizar();
+}
+
+function modalNuevoPedido(proveedorIdInicial = null, productoIdInicial = null) {
+  if (!state.proveedores.length) return toast('Primero registra al menos un proveedor', 'error');
+  const pedidoTmp = { productos: [] };
+  const renderItems = () => {
+    if (!pedidoTmp.productos.length) return '<div class="empty" style="padding:14px">Sin productos agregados</div>';
+    return pedidoTmp.productos.map((it, idx) => `
+      <div class="pedido-item">
+        <div><b>${it.nombre}</b><br><small class="muted">${money(it.precioCompra)} c/u</small></div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input type="number" min="1" value="${it.cantidad}" data-cant="${idx}" style="width:60px;padding:4px 6px;border:1px solid var(--borde);border-radius:6px">
+          <b>= ${money(it.cantidad * it.precioCompra)}</b>
+          <button type="button" class="mini" data-remove-item="${idx}" style="background:#fee2e2;color:#b91c1c">×</button>
+        </div>
+      </div>
+    `).join('');
+  };
+  const calcTotal = () => pedidoTmp.productos.reduce((a,i) => a + i.cantidad * i.precioCompra, 0);
+  const productosDisponibles = proveedorIdInicial
+    ? state.products.filter(p => p.proveedorId === proveedorIdInicial)
+    : state.products.filter(p => p.proveedorId);
+
+  $('#modal').innerHTML = `
+    <div class="modal-head"><h2>📦 Nuevo Pedido a Proveedor</h2><button class="close" id="close">×</button></div>
+    <form id="pedidoForm">
+      <div class="form-grid">
+        <div class="field full"><label>Proveedor *</label>
+          <select class="select" id="pedidoProveedor" required>
+            <option value="">— Selecciona proveedor —</option>
+            ${state.proveedores.map(p => `<option value="${p.id}" ${proveedorIdInicial===p.id?'selected':''}>${p.empresa} · ${p.nombre} ${p.apellido}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field full"><label>Agregar producto</label>
+          <div style="display:flex;gap:8px">
+            <select class="select" id="pedidoProducto" style="flex:1">
+              <option value="">— Selecciona un producto —</option>
+              ${productosDisponibles.map(p => `<option value="${p.id}" ${productoIdInicial===p.id?'selected':''}>${p.name} — Compra: ${money(p.buy)}</option>`).join('')}
+            </select>
+            <input type="number" class="input" id="pedidoCantidad" value="1" min="1" style="width:90px" placeholder="Cant.">
+            <button type="button" class="btn primary" id="addProductoPedido">Agregar</button>
+          </div>
+          <small class="muted" style="display:block;margin-top:6px">💡 Indica libremente la cantidad. No hay valores predefinidos.</small>
+        </div>
+        <div class="field full"><label>Productos en este pedido</label>
+          <div id="pedidoItems" style="border:1px solid var(--borde);border-radius:10px;padding:8px;min-height:60px;background:#fafafa">${renderItems()}</div>
+          <div style="text-align:right;margin-top:10px;font-size:16px"><b>Total: <span id="pedidoTotal">${money(0)}</span></b></div>
+        </div>
+        <div class="field"><label>Fecha de pedido</label><input class="input" type="date" id="pedidoFecha" value="${dateInputVal()}" required></div>
+        <div class="field"><label>Días de demora estimados</label><input class="input" type="number" min="0" id="pedidoDias" value="3" required></div>
+        <div class="field"><label>Fecha estimada de entrega</label><input class="input" type="date" id="pedidoEntrega" required></div>
+        <div class="field"><label>Estado inicial</label><select class="select" id="pedidoEstado"><option>Pendiente</option><option>Enviado</option></select></div>
+        <div class="field full"><label>Observaciones</label><input class="input" id="pedidoObs" placeholder="Ej: Entregar por la mañana"></div>
+      </div>
+      <div class="modal-actions"><button type="button" class="btn secondary" id="close2">Cancelar</button><button class="btn primary" type="submit">💾 Registrar pedido</button></div>
+    </form>
+  `;
+  openModal();
+  const actualizar = () => {
+    $('#pedidoItems').innerHTML = renderItems();
+    $('#pedidoTotal').textContent = money(calcTotal());
+    $$('[data-remove-item]').forEach(b => b.onclick = () => { pedidoTmp.productos.splice(+b.dataset.removeItem, 1); actualizar(); });
+    $$('[data-cant]').forEach(inp => inp.onchange = () => { const v = Math.max(1, +inp.value); pedidoTmp.productos[+inp.dataset.cant].cantidad = v; actualizar(); });
+  };
+  const actualizarProductosDisponibles = () => {
+    const pid = +$('#pedidoProveedor').value;
+    const disps = pid ? state.products.filter(p => p.proveedorId === pid) : state.products.filter(p => p.proveedorId);
+    $('#pedidoProducto').innerHTML = '<option value="">— Selecciona un producto —</option>' + disps.map(p => `<option value="${p.id}">${p.name} — Compra: ${money(p.buy)}</option>`).join('');
+  };
+  $('#pedidoProveedor').onchange = actualizarProductosDisponibles;
+  $('#pedidoDias').onchange = () => {
+    const f = $('#pedidoFecha').value;
+    if (f) { const d = new Date(f); d.setDate(d.getDate() + (+$('#pedidoDias').value || 0)); $('#pedidoEntrega').value = dateInputVal(d); }
+  };
+  $('#addProductoPedido').onclick = () => {
+    const pid = +$('#pedidoProducto').value;
+    const cant = Math.max(1, +$('#pedidoCantidad').value || 1);
+    if (!pid) return toast('Selecciona un producto', 'error');
+    const p = state.products.find(x => x.id === pid);
+    if (!p) return;
+    const existe = pedidoTmp.productos.find(x => x.pid === pid);
+    if (existe) existe.cantidad += cant;
+    else pedidoTmp.productos.push({ pid, nombre: p.name, precioCompra: p.buy, cantidad: cant });
+    $('#pedidoCantidad').value = 1;
+    actualizar();
+  };
+  $('#close').onclick = closeModal; $('#close2').onclick = closeModal;
+  $('#pedidoForm').onsubmit = e => {
+    e.preventDefault();
+    const provId = +$('#pedidoProveedor').value;
+    if (!provId) return toast('Selecciona un proveedor', 'error');
+    if (!pedidoTmp.productos.length) return toast('Agrega al menos un producto', 'error');
+    const fecha = $('#pedidoFecha').value;
+    const fechaEntrega = $('#pedidoEntrega').value;
+    const dias = +$('#pedidoDias').value;
+    const estado = $('#pedidoEstado').value;
+    const obs = $('#pedidoObs').value;
+    const total = calcTotal();
+    const id = state.pedidos.length ? Math.max(...state.pedidos.map(p => p.id)) + 1 : 1;
+    state.pedidos.push({
+      id, proveedorId: provId, fecha, fechaEntregaEstimada: fechaEntrega, diasDemora: dias,
+      productos: pedidoTmp.productos.slice(), total, estado, observaciones: obs,
+      usuario: state.currentUser?.username || 'admin', fechaRegistro: now()
+    });
+    closeModal(); render(); toast(`Pedido #${id} agregado correctamente`);
+  };
+  actualizar();
+}
+
+function modalDetallePedido(id) {
+  const p = state.pedidos.find(x => x.id === id);
+  if (!p) return;
+  const prov = state.proveedores.find(x => x.id === p.proveedorId);
+  $('#modal').innerHTML = `
+    <div class="modal-head"><h2>📋 Pedido #${p.id}</h2><button class="close" id="close">×</button></div>
+    <div class="grid-2" style="gap:14px">
+      <div class="panel" style="margin:0"><h3 style="margin-bottom:12px;font-size:13px">🏢 Proveedor</h3>
+        <div style="font-size:13px;line-height:1.8">
+          <b>${prov?.empresa || '-'}</b><br>${prov?.nombre || ''} ${prov?.apellido || ''}<br>
+          📞 ${prov?.telefono || '-'}<br>
+          ${prov?.email ? `✉️ ${prov.email}<br>` : ''}
+          ${prov?.direccion ? `📍 ${prov.direccion}` : ''}
+        </div>
+      </div>
+      <div class="panel" style="margin:0"><h3 style="margin-bottom:12px;font-size:13px">📅 Datos del pedido</h3>
+        <div style="font-size:13px;line-height:1.8">
+          Fecha: <b>${p.fecha}</b><br>Entrega estimada: <b>${p.fechaEntregaEstimada}</b><br>
+          Días de demora: <b>${p.diasDemora}</b><br>Registrado por: <b>${p.usuario}</b><br>
+          Estado: <span class="badge ${estadoPedidoBadge(p.estado)}">${p.estado}</span>
+        </div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:14px"><h3 style="margin-bottom:10px;font-size:13px">📦 Productos del pedido</h3>
+      <div class="table-wrap"><table class="table" style="min-width:auto"><thead><tr><th>Producto</th><th>Precio compra</th><th>Cantidad</th><th>Subtotal</th></tr></thead><tbody>
+        ${p.productos.map(it => `<tr><td>${it.nombre}</td><td>${money(it.precioCompra)}</td><td>${it.cantidad}</td><td><b>${money(it.cantidad * it.precioCompra)}</b></td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="summary-box"><div class="summary-row total"><span>Total del pedido:</span><span>${money(p.total)}</span></div></div>
+      ${p.observaciones ? `<div style="margin-top:12px;padding:10px;background:var(--crema);border-radius:8px;font-size:12px">📝 <b>Observaciones:</b> ${p.observaciones}</div>` : ''}
+    </div>
+    <div class="panel" style="margin-top:14px"><h3 style="margin-bottom:10px;font-size:13px">⚙️ Cambiar estado del pedido</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <select class="estado-select" id="nuevoEstado" style="padding:10px 12px">
+          <option value="Pendiente" ${p.estado==='Pendiente'?'selected':''}>Pendiente</option>
+          <option value="Enviado" ${p.estado==='Enviado'?'selected':''}>Enviado</option>
+          <option value="Recibido" ${p.estado==='Recibido'?'selected':''}>Recibido (aumenta stock)</option>
+          <option value="Cancelado" ${p.estado==='Cancelado'?'selected':''}>Cancelado</option>
+        </select>
+        <button class="btn primary" id="btnActualizarEstado">Actualizar estado</button>
+      </div>
+      <small class="muted" style="display:block;margin-top:8px">Al marcar como "Recibido", el stock de cada producto se incrementará automáticamente.</small>
+    </div>
+    <div class="modal-actions"><button class="btn secondary" id="close2">Cerrar</button></div>
+  `;
+  openModal(); $('#close').onclick = closeModal; $('#close2').onclick = closeModal;
+  $('#btnActualizarEstado').onclick = () => {
+    const nuevo = $('#nuevoEstado').value;
+    if (nuevo === p.estado) return toast('El pedido ya está en ese estado');
+    if (nuevo === 'Recibido' && p.estado !== 'Recibido') {
+      p.productos.forEach(it => { const prod = state.products.find(x => x.id === it.pid); if (prod) prod.stock += it.cantidad; });
+      toast(`Pedido #${p.id} recibido. Stock actualizado correctamente.`);
+    } else {
+      toast(`Estado del pedido #${p.id} actualizado correctamente`);
+    }
+    p.estado = nuevo;
+    closeModal(); render();
+  };
+}
+
+function showTicket(id) {
+  const t = state.tickets.find(x => x.id === id);
+  if (!t) return;
+  const clienteInfo = t.cliente ? `${t.cliente.nombre} ${t.cliente.apellido}${t.cliente.telefono ? ' · ' + t.cliente.telefono : ''}` : '—';
+  const puedeDevolver = t.items.some(i => !i.devuelto && i.qty > 0) && t.status !== 'ANULADA';
+  const getPrecio = it => {
+    if (it.precio != null) return it.precio;
+    const p = state.products.find(x => x.id === it.pid);
+    return p ? p.price : 0;
+  };
+  $('#modal').innerHTML = `
+    <div class="modal-head"><h2>Ticket #${t.id}</h2><button class="close" id="close">×</button></div>
+    <div class="ticket">
+      <h2>MI TIENDITA</h2>
+      <p style="text-align:center">Librería y Bodega Familiar</p>
+      <hr>
+      ${t.items.filter(i => !i.devuelto && i.qty > 0).map(i => {
+        const p = state.products.find(x => x.id === i.pid);
+        const nombre = i.suelto ? (i.nombre || 'Producto suelto') : (p ? p.name : 'Producto');
+        const precio = getPrecio(i);
+        return `<div class="ticket-line"><span>${nombre} x${i.qty}</span><b>${money(i.qty * precio)}</b></div>`;
+      }).join('')}
+      ${!t.items.some(i => !i.devuelto && i.qty > 0) ? '<p style="text-align:center;font-size:12px;color:#dc2626">Todos los productos fueron devueltos</p>' : ''}
+      <hr>
+      <div class="ticket-line"><b>Bodega</b><b>${money(t.bod)}</b></div>
+      <div class="ticket-line"><b>Librería</b><b>${money(t.lib)}</b></div>
+      <div class="ticket-line" style="font-size:16px"><b>TOTAL</b><b>${money(t.total)}</b></div>
+      ${t.devoluciones && t.devoluciones.length ? `
+        <hr><p style="text-align:center;font-size:11px;color:#dc2626;font-weight:700">⚠ DEVOLUCIONES REGISTRADAS</p>
+        ${t.devoluciones.map(d => `
+          <div class="ticket-line" style="color:#dc2626;font-size:11px"><span>${d.nombre} x${d.cantidad}</span><b>-${money(d.monto)}</b></div>
+          <div style="font-size:10px;color:#999;margin:-2px 0 6px 0;padding-left:4px">↳ ${d.motivo}<br>↳ ${d.fecha}</div>
+        `).join('')}
+      ` : ''}
+      <hr>
+      <p style="text-align:center;font-size:11px">Pago: ${t.payment}<br>${t.date}<br>${t.status === 'POR PAGAR' ? '⚠️ PENDIENTE DE PAGO' : t.status === 'ANULADA' ? '❌ ANULADA' : '¡Gracias!'}</p>
+      ${t.cliente ? `<p style="text-align:center;font-size:11px">Cliente: ${clienteInfo}${t.cliente.observaciones ? '<br>Obs: ' + t.cliente.observaciones : ''}</p>` : ''}
+      <p style="text-align:center;font-size:11px">Vendedor: ${t.user}</p>
+    </div>
+    <div class="modal-actions">
+      ${t.status === 'POR PAGAR' ? `<button class="btn success" id="btnMarcarPagado">✓ Marcar como pagado</button>` : ''}
+      ${puedeDevolver ? `<button class="btn secondary" id="btnDevolverTicket" style="background:#fef3c7;color:#a16207">↩ Devolver producto</button>` : ''}
+      <button class="btn secondary" id="close2">Cerrar</button>
+      <button class="btn primary" onclick="window.print()">🖨 Imprimir</button>
+    </div>
+  `;
+  openModal();
+  $('#close').onclick = closeModal; $('#close2').onclick = closeModal;
+  if ($('#btnMarcarPagado')) $('#btnMarcarPagado').onclick = () => {
+    t.status = 'COMPLETADA';
+    if (t.payment === 'Efectivo') state.movements.push({ type:'COBRO', amount:t.total, desc:`Cobro ticket fiado #${t.id}`, date: now() });
+    toast(`Ticket #${t.id} marcado como pagado correctamente`);
+    closeModal(); render();
+  };
+  if ($('#btnDevolverTicket')) $('#btnDevolverTicket').onclick = () => { closeModal(); setTimeout(() => modalDevolucion(t.id), 100); };
 }
 
 function registrarVenta(fiado = false, cliente = null) {
@@ -676,72 +1431,32 @@ function registrarVenta(fiado = false, cliente = null) {
     const p = state.products.find(x => x.id === i.id);
     if (!i.suelto && p) {
       p.stock -= i.qty;
-      if (p.unit === 'BOD') bod += i.qty * i.price;
-      else lib += i.qty * i.price;
+      if (unitName(p.unitId) === 'Bodega') bod += i.qty * i.price; else lib += i.qty * i.price;
     } else {
-      if (i.unit === 'BOD') bod += i.qty * i.price;
-      else lib += i.qty * i.price;
+      if (unitName(i.unitId) === 'Bodega') bod += i.qty * i.price; else lib += i.qty * i.price;
     }
     total += i.qty * i.price;
-    return { pid: i.id, qty: i.qty, suelto: i.suelto || false, nombre: i.nombre || i.name };
+    return { pid: i.id, qty: i.qty, qtyOriginal: i.qty, suelto: i.suelto || false, nombre: i.nombre || i.name, precio: i.price, unitId: i.unitId };
   });
-  const id = Math.max(...state.tickets.map(t => t.id), 0) + 1;
+  const id = state.tickets.length ? Math.max(...state.tickets.map(t => t.id)) + 1 : 1;
   const status = fiado ? 'POR PAGAR' : 'COMPLETADA';
   const ticket = {
-    id,
-    date: now(),
-    user: state.currentUser?.username || 'admin',
-    payment: state.payment,
-    items,
-    total,
-    bod,
-    lib,
-    status,
-    cliente: fiado ? cliente : null
+    id, date: now(), user: state.currentUser?.username || 'admin',
+    payment: state.payment, items, total, bod, lib, status,
+    cliente: fiado ? cliente : null, devoluciones: []
   };
   state.tickets.unshift(ticket);
   if (!fiado && state.payment === 'Efectivo') {
     state.movements.push({ type: 'COBRO', amount: total, desc: `Ticket #${id}`, date: now() });
   }
   state.cart = [];
-  toast(`Venta #${id} ${fiado ? 'fiada' : 'registrada'}`);
+  toast(`Venta #${id} ${fiado ? 'fiada' : 'registrada'} correctamente`);
   render();
   if (!fiado) showTicket(id);
 }
 
-function showTicket(id) {
-  const t = state.tickets.find(x => x.id === id);
-  if (!t) return;
-  const clienteInfo = t.cliente ? `${t.cliente.nombre} ${t.cliente.apellido} ${t.cliente.telefono ? '· ' + t.cliente.telefono : ''}` : '—';
-  $('#modal').innerHTML = `
-    <div class="modal-head"><h2>Ticket #${t.id}</h2><button class="close" id="close">×</button></div>
-    <div class="ticket">
-      <h2>MI TIENDITA</h2>
-      <p style="text-align:center">Librería y Bodega Familiar</p>
-      <hr>
-      ${t.items.map(i => {
-        const p = state.products.find(x => x.id === i.pid);
-        const nombre = i.suelto ? (i.nombre || 'Producto suelto') : (p ? p.name : 'Producto');
-        return `<div class="ticket-line"><span>${nombre} x${i.qty}</span><b>${money(i.qty * (p ? p.price : 0))}</b></div>`;
-      }).join('')}
-      <hr>
-      <div class="ticket-line"><b>Bodega</b><b>${money(t.bod)}</b></div>
-      <div class="ticket-line"><b>Librería</b><b>${money(t.lib)}</b></div>
-      <div class="ticket-line" style="font-size:16px"><b>TOTAL</b><b>${money(t.total)}</b></div>
-      <p style="text-align:center;font-size:11px">Pago: ${t.payment}<br>${t.date}<br>${t.status === 'POR PAGAR' ? '⚠️ PENDIENTE DE PAGO' : '¡Gracias!'}</p>
-      ${t.cliente ? `<p style="text-align:center;font-size:11px">Cliente: ${clienteInfo}</p>` : ''}
-    </div>
-    <div class="modal-actions"><button class="btn secondary" id="close2">Cerrar</button><button class="btn primary" onclick="window.print()">🖨 Imprimir</button></div>
-  `;
-  openModal(); $('#close').onclick = closeModal; $('#close2').onclick = closeModal;
-}
-
-// ============================================================
-// UTILITARIOS MODALES Y NOTIFICACIONES
-// ============================================================
 function openModal() { $('#modalBackdrop').classList.add('show'); }
 function closeModal() { $('#modalBackdrop').classList.remove('show'); }
-
 function toast(msg, type = 'ok') {
   const el = document.createElement('div');
   el.className = 'toast';
@@ -750,16 +1465,8 @@ function toast(msg, type = 'ok') {
   setTimeout(() => el.remove(), 3000);
 }
 
-// ============================================================
-// BIND EVENTS
-// ============================================================
 function bind() {
-  $$('[data-view]').forEach(b => b.onclick = () => {
-    state.view = b.dataset.view;
-    render();
-    $('#sidebar').classList.remove('open');
-  });
-
+  $$('[data-view]').forEach(b => b.onclick = () => { state.view = b.dataset.view; render(); $('#sidebar').classList.remove('open'); });
   $$('[data-action]').forEach(b => b.onclick = () => {
     const a = b.dataset.action;
     if (a === 'product') modalProduct();
@@ -768,32 +1475,87 @@ function bind() {
     else if (a === 'employee') modalEmployee();
     else if (a === 'proveedor') modalProveedor();
     else if (a === 'sale') { state.view = 'ventas'; render(); }
+    else if (a === 'nuevo-pedido') {
+      const provId = b.dataset.proveedor ? +b.dataset.proveedor : null;
+      const prodId = b.dataset.producto ? +b.dataset.producto : null;
+      modalNuevoPedido(provId, prodId);
+    }
   });
+
+  $$('[data-edit]').forEach(b => b.onclick = () => modalProduct(state.products.find(p => p.id === +b.dataset.edit)));
+  // NUEVO: modal con cantidad personalizada
+  $$('[data-restock]').forEach(b => b.onclick = () => modalAgregarStock(+b.dataset.restock));
+  $$('[data-del-product]').forEach(b => b.onclick = () => {
+    const p = state.products.find(p => p.id === +b.dataset.delProduct);
+    if (!p) return;
+    if (!confirm(`¿Eliminar "${p.name}"?`)) return;
+    state.products = state.products.filter(x => x.id !== p.id);
+    render(); toast('Producto eliminado correctamente');
+  });
+
+  $$('[data-edit-cat]').forEach(b => b.onclick = () => modalCategory(state.cats.find(c => c.id === +b.dataset.editCat)));
+  $$('[data-del-cat]').forEach(b => b.onclick = () => {
+    const c = state.cats.find(x => x.id === +b.dataset.delCat);
+    if (!c) return;
+    const cant = state.products.filter(p => p.catId === c.id).length;
+    if (cant > 0) return toast(`No se puede eliminar: hay ${cant} producto(s) en esta categoría`, 'error');
+    if (!confirm(`¿Eliminar la categoría "${c.name}"?`)) return;
+    state.cats = state.cats.filter(x => x.id !== c.id);
+    state.proveedores.forEach(pr => { if (pr.catIds) pr.catIds = pr.catIds.filter(id => id !== c.id); });
+    render(); toast('Categoría eliminada correctamente');
+  });
+
+  $$('[data-edit-unit]').forEach(b => b.onclick = () => modalUnit(state.units.find(u => u.id === +b.dataset.editUnit)));
+  $$('[data-del-unit]').forEach(b => b.onclick = () => {
+    const u = state.units.find(x => x.id === +b.dataset.delUnit);
+    if (!u) return;
+    const cantProd = state.products.filter(p => p.unitId === u.id).length;
+    const cantCat = state.cats.filter(c => c.unitId === u.id).length;
+    if (cantProd > 0 || cantCat > 0) return toast(`No se puede eliminar: tiene ${cantCat} categoría(s) y ${cantProd} producto(s)`, 'error');
+    if (!confirm(`¿Eliminar la unidad "${u.name}"?`)) return;
+    state.units = state.units.filter(x => x.id !== u.id);
+    render(); toast('Unidad eliminada correctamente');
+  });
+
+  $$('[data-edit-prov]').forEach(b => b.onclick = () => modalProveedor(state.proveedores.find(p => p.id === +b.dataset.editProv)));
+  $$('[data-del-prov]').forEach(b => b.onclick = () => {
+    const p = state.proveedores.find(x => x.id === +b.dataset.delProv);
+    if (!p) return;
+    const cantProd = state.products.filter(x => x.proveedorId === p.id).length;
+    if (cantProd > 0) return toast(`No se puede eliminar: hay ${cantProd} producto(s) asignados a este proveedor`, 'error');
+    const cantPed = state.pedidos.filter(x => x.proveedorId === p.id).length;
+    if (cantPed > 0) return toast(`No se puede eliminar: tiene ${cantPed} pedido(s) registrados`, 'error');
+    if (!confirm(`¿Eliminar el proveedor "${p.empresa}"?`)) return;
+    state.proveedores = state.proveedores.filter(x => x.id !== p.id);
+    render(); toast('Proveedor eliminado correctamente');
+  });
+
+  $('#filtroProvNombre')?.addEventListener('input', filterProveedores);
+  $('#filtroProvCat')?.addEventListener('change', filterProveedores);
+
+  $('#filtroProveedor')?.addEventListener('change', filterPedidosHistorial);
+  $('#filtroEstadoPedido')?.addEventListener('change', filterPedidosHistorial);
+  $$('[data-ver-pedido]').forEach(b => b.onclick = () => modalDetallePedido(+b.dataset.verPedido));
 
   $$('[data-add]').forEach(b => b.onclick = () => addCart(+b.dataset.add));
   $$('[data-pay]').forEach(b => b.onclick = () => { state.payment = b.dataset.pay; render(); });
-  $$('[data-inc]').forEach(b => b.onclick = () => {
-    const i = state.cart.find(x => x.id === +b.dataset.inc);
-    if (i) { i.qty++; render(); }
-  });
-  $$('[data-dec]').forEach(b => b.onclick = () => {
-    const i = state.cart.find(x => x.id === +b.dataset.dec);
-    if (i) { i.qty--; if (i.qty <= 0) state.cart = state.cart.filter(x => x.id !== i.id); render(); }
-  });
-  $$('[data-remove]').forEach(b => b.onclick = () => {
-    state.cart = state.cart.filter(x => x.id !== +b.dataset.remove);
-    render();
-  });
-  $$('[data-edit]').forEach(b => b.onclick = () => modalProduct(state.products.find(p => p.id === +b.dataset.edit)));
-  $$('[data-restock]').forEach(b => b.onclick = () => {
-    const p = state.products.find(p => p.id === +b.dataset.restock);
-    if (p) { p.stock += 10; render(); toast(`Stock de ${p.name} +10`); }
-  });
+  $$('[data-inc]').forEach(b => b.onclick = () => { const i = state.cart.find(x => x.id === +b.dataset.inc); if (i) { i.qty++; render(); } });
+  $$('[data-dec]').forEach(b => b.onclick = () => { const i = state.cart.find(x => x.id === +b.dataset.dec); if (i) { i.qty--; if (i.qty <= 0) state.cart = state.cart.filter(x => x.id !== i.id); render(); } });
+  $$('[data-remove]').forEach(b => b.onclick = () => { state.cart = state.cart.filter(x => x.id !== +b.dataset.remove); render(); });
   $$('[data-ticket]').forEach(b => b.onclick = () => showTicket(+b.dataset.ticket));
+  $$('[data-fiado-ticket]').forEach(b => b.onclick = () => showTicket(+b.dataset.fiadoTicket));
+  $$('[data-devolver]').forEach(b => b.onclick = () => modalDevolucion(+b.dataset.devolver));
+  $$('[data-pedir]').forEach(b => b.onclick = () => {
+    const provId = b.dataset.pedir ? +b.dataset.pedir : null;
+    const prodId = b.dataset.producto ? +b.dataset.producto : null;
+    state.view = 'pedidos'; render();
+    setTimeout(() => modalNuevoPedido(provId, prodId), 100);
+  });
 
   $('#clearCart')?.addEventListener('click', () => { state.cart = []; render(); });
   $('#checkout')?.addEventListener('click', () => registrarVenta(false));
   $('#fiarBtn')?.addEventListener('click', modalFiarVenta);
+  $('#verFiadosDetalle')?.addEventListener('click', modalVerFiados);
 
   $('#productSearch')?.addEventListener('input', filterProducts);
   $('#unitFilter')?.addEventListener('change', filterProducts);
@@ -802,53 +1564,43 @@ function bind() {
   $('#saleUnit')?.addEventListener('change', filterSale);
   $('#ticketSearch')?.addEventListener('input', filterTickets);
   $('#ticketFilter')?.addEventListener('change', filterTickets);
-  $('#buscarPedido')?.addEventListener('input', filterPedidos);
 
   $('#agregarSuelto')?.addEventListener('click', () => {
     const nombre = $('#sueltoNombre').value.trim();
     const precio = parseFloat($('#sueltoPrecio').value);
     const cant = parseInt($('#sueltoCant').value) || 1;
-    const unit = $('#sueltoUnit').value;
+    const unitId = +$('#sueltoUnit').value;
     if (!nombre || isNaN(precio) || precio <= 0) return toast('Nombre y precio válidos', 'error');
-    const id = -Date.now();
-    state.cart.push({ id, nombre, price: precio, qty: cant, unit, suelto: true });
-    $('#sueltoNombre').value = '';
-    $('#sueltoPrecio').value = '';
-    $('#sueltoCant').value = '1';
-    render();
-    toast('Producto suelto agregado');
+    if (!unitId) return toast('Primero crea una Unidad de negocio', 'error');
+    state.cart.push({ id: -Date.now(), nombre, price: precio, qty: cant, unitId, suelto: true });
+    $('#sueltoNombre').value = ''; $('#sueltoPrecio').value = ''; $('#sueltoCant').value = '1';
+    render(); toast('Producto suelto agregado correctamente');
   });
 
   $('#btnApertura')?.addEventListener('click', modalAperturaCaja);
+  $('#btnDepositarFuerte')?.addEventListener('click', modalDepositarFuerte);
   $('#btnRetiroCajaFuerte')?.addEventListener('click', modalRetiroCajaFuerte);
 
   $('#logoutBtn')?.addEventListener('click', () => {
     state.currentUser = null;
     document.getElementById('app').style.display = 'none';
     document.getElementById('loginOverlay').style.display = 'grid';
-    toast('Sesión cerrada');
+    toast('Sesión cerrada correctamente');
   });
 
   $('#menuToggle').onclick = () => $('#sidebar').classList.toggle('open');
-
   $('#notificationBtn').onclick = () => {
-    const low = alertsStock();
-    const venc = alertsVencimiento();
-    let msg = `Stock bajo: ${low} · Vencimiento: ${venc.length}`;
-    toast(msg);
+    const low = alertsStock(); const venc = alertsVencimiento();
+    toast(`Stock bajo: ${low} · Por vencer: ${venc.length}`);
   };
 }
 
-// ============================================================
-// FILTROS
-// ============================================================
 function filterProducts() {
   const q = ($('#productSearch').value || '').toLowerCase();
-  const u = $('#unitFilter').value;
-  const s = $('#stockFilter').value;
-  let arr = state.products.filter(p =>
-    (!q || p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q)) &&
-    (!u || p.unit === u) &&
+  const u = $('#unitFilter').value, s = $('#stockFilter').value;
+  const arr = state.products.filter(p =>
+    (!q || p.name.toLowerCase().includes(q) || (p.marca||'').toLowerCase().includes(q)) &&
+    (!u || p.unitId === +u) &&
     (!s || (s === 'low' ? p.stock <= p.stockMinimo : p.stock === 0))
   );
   $('#productRows').innerHTML = productRows(arr);
@@ -857,74 +1609,81 @@ function filterProducts() {
 function filterSale() {
   const q = ($('#saleSearch').value || '').toLowerCase();
   const u = $('#saleUnit').value;
-  $('#picker').innerHTML = state.products.filter(p =>
-    (!q || p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q)) &&
-    (!u || p.unit === u)
-  ).map(p => `<button class="product-card" data-add="${p.id}" ${p.stock === 0 ? 'disabled' : ''}><span class="badge ${p.unit === 'BOD' ? 'badge-blue' : 'badge-yellow'}">${p.unit}</span><b>${p.name}</b><small>${p.code} · Stock ${p.stock}</small><span class="price">${money(p.price)}</span></button>`).join('');
+  const picker = $('#picker');
+  if (!picker) return;
+  picker.innerHTML = state.products.filter(p =>
+    (!q || p.name.toLowerCase().includes(q) || (p.marca||'').toLowerCase().includes(q)) &&
+    (!u || p.unitId === +u)
+  ).map(p => `<button class="product-card" data-add="${p.id}" ${p.stock===0?'disabled':''}><span class="badge badge-blue">${unitName(p.unitId)}</span><b>${p.name}</b><small>Stock ${p.stock}</small><span class="price">${money(p.price)}</span></button>`).join('');
   bind();
 }
 
 function filterTickets() {
   const q = ($('#ticketSearch').value || '').toLowerCase();
   const f = $('#ticketFilter').value;
-  let arr = state.tickets.filter(t =>
+  const arr = state.tickets.filter(t =>
     (!q || String(t.id).includes(q)) &&
-    (!f || (f === 'BOD' ? t.bod > 0 && t.lib === 0 : f === 'LIB' ? t.lib > 0 && t.bod === 0 : f === 'COMB' ? t.bod > 0 && t.lib > 0 : true))
+    (!f || (f === 'BOD' ? t.bod > 0 && t.lib === 0 : f === 'LIB' ? t.lib > 0 && t.bod === 0 :
+      f === 'COMB' ? t.bod > 0 && t.lib > 0 : f === 'FIADO' ? t.status === 'POR PAGAR' :
+      f === 'ANULADA' ? t.status === 'ANULADA' : true))
   );
-  const tableWrap = document.querySelector('.table-wrap');
-  if (tableWrap) tableWrap.outerHTML = ticketTable(arr, false);
+  const wrap = document.querySelector('.table-wrap');
+  if (wrap) wrap.outerHTML = ticketTable(arr, false);
+  bind();
 }
 
-function filterPedidos() {
-  const q = ($('#buscarPedido').value || '').toLowerCase();
-  const rows = state.pedidosProveedor.slice(0, 5).filter(p => {
-    const prov = state.proveedores.find(x => x.id === p.proveedorId);
-    return prov && prov.empresa.toLowerCase().includes(q);
+function filterProveedores() {
+  const q = ($('#filtroProvNombre')?.value || '').toLowerCase();
+  const catId = $('#filtroProvCat')?.value || '';
+  $$('#proveedoresGrid .proveedor-card').forEach(card => {
+    const textMatch = (card.dataset.provSearch || '').includes(q);
+    const catMatch = !catId || (card.dataset.provCats || '').split(',').includes(catId);
+    card.style.display = (textMatch && catMatch) ? '' : 'none';
   });
-  const tbody = document.getElementById('pedidosProveedorRows');
-  if (tbody) {
-    tbody.innerHTML = rows.map(p => {
-      const prov = state.proveedores.find(x => x.id === p.proveedorId);
-      return `<tr><td>#${p.id}</td><td>${prov ? prov.empresa : '-'}</td><td>${p.fecha}</td><td>${money(p.total)}</td><td><span class="badge ${p.estado === 'Recibido' ? 'badge-green' : 'badge-yellow'}">${p.estado}</span></td></tr>`;
-    }).join('') || `<tr><td colspan="5" class="empty">Sin pedidos</td></tr>`;
-  }
+}
+
+function filterPedidosHistorial() {
+  const estado = $('#filtroEstadoPedido').value;
+  const provId = $('#filtroProveedor').value;
+  const arr = state.pedidos.filter(p => (!estado || p.estado === estado) && (!provId || p.proveedorId === +provId)).sort((a,b) => b.id - a.id);
+  const tbody = document.getElementById('pedidosRows');
+  if (!tbody) return;
+  tbody.innerHTML = arr.length ? arr.map(p => {
+    const prov = state.proveedores.find(x => x.id === p.proveedorId);
+    return `<tr><td><b>#${p.id}</b></td><td>${p.fecha}</td><td>${prov ? prov.empresa : '-'}</td><td>${p.productos.length} item(s)</td><td><b>${money(p.total)}</b></td><td>${p.diasDemora} día(s)</td><td>${p.fechaEntregaEstimada}</td><td><span class="badge ${estadoPedidoBadge(p.estado)}">${p.estado}</span></td><td><button class="mini" data-ver-pedido="${p.id}">👁 Ver</button></td></tr>`;
+  }).join('') : `<tr><td colspan="9" class="empty">Sin pedidos</td></tr>`;
+  $$('[data-ver-pedido]').forEach(b => b.onclick = () => modalDetallePedido(+b.dataset.verPedido));
 }
 
 function addCart(id) {
   const p = state.products.find(x => x.id === id);
   if (!p || p.stock === 0) return;
-  let i = state.cart.find(x => x.id === id);
-  if (i) {
-    if (i.qty >= p.stock) return toast('No hay más stock', 'error');
-    i.qty++;
-  } else {
-    state.cart.push({ id: p.id, name: p.name, unit: p.unit, price: p.price, qty: 1, suelto: false });
-  }
+  const i = state.cart.find(x => x.id === id);
+  if (i) { if (i.qty >= p.stock) return toast('No hay más stock', 'error'); i.qty++; }
+  else state.cart.push({ id: p.id, name: p.name, unitId: p.unitId, price: p.price, qty: 1, suelto: false });
   render();
 }
 
-// ============================================================
-// LOGIN
-// ============================================================
 document.getElementById('loginForm').onsubmit = e => {
   e.preventDefault();
-  const user = $('#loginUser').value;
-  const pass = $('#loginPass').value;
+  const user = $('#loginUser').value, pass = $('#loginPass').value;
   const found = state.users.find(u => u.username === user && u.password === pass);
   if (!found) return toast('Usuario o contraseña incorrectos', 'error');
   state.currentUser = found;
+  if (!state.employees.some(emp => emp.user === found.username)) {
+    state.employees.push({ name: found.username === 'admin' ? 'Administrador' : found.username, user: found.username, role: found.role });
+  }
   document.getElementById('loginOverlay').style.display = 'none';
   document.getElementById('app').style.display = 'flex';
   $('#userNameDisplay').textContent = found.username === 'admin' ? 'Administrador' : found.username;
   $('#userRoleSmall').textContent = found.role;
   $('#userRoleDisplay').textContent = found.role;
   $('#userAvatar').textContent = found.username.toUpperCase().slice(0,2);
-  state.view = 'bienvenida';
+  state.view = 'dashboard';
   render();
   toast(`Bienvenido ${found.username}`);
 };
 
-// Mostrar login al inicio
 document.getElementById('loginOverlay').style.display = 'grid';
 document.getElementById('app').style.display = 'none';
 </script>
